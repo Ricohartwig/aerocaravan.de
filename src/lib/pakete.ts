@@ -73,9 +73,9 @@ export const PAKETE: Paket[] = [
   },
   {
     slug: "ev-signature",
-    name: "EV-Signature für den Beauer X4",
+    name: "EV-Signature für X4",
     kurz: "Der X4, komplett elektrisch",
-    titel: "Beauer X4 komplett elektrisch",
+    titel: "der X4 ohne Gas",
     faq: [{ f: "Was bleibt vom X4 ab Werk erhalten?", a: "Kompressorkühlschrank und elektrischer Boiler sind Serie und bleiben. Die Batterie erweitern wir von 100 auf 200 Ah." }, { f: "Reicht die Zuladung im X4?", a: "Der X4 hat rund 150 kg Zuladung. Weil die Gasanlage wegfällt, wird er durch den Umbau etwa 2 kg leichter." }, { f: "Kann ich danach ohne Kabel kochen?", a: "Ja. Der MultiPlus-II 12/3000 liefert dauerhaft 2.400 Watt aus dem Akku." }],
     kg: -2,
     ziel: "Dein X4 soll ohne Gas laufen und mit dem Strom von Auto, Platz und Dach auskommen.",
