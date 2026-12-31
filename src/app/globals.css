@@ -620,6 +620,8 @@ legend { padding: 0; font-family: var(--schrift-schild); font-weight: 740; font-
 .lade-zahl { font-family: var(--schrift-schild); font-weight: 860; font-size: 215px; fill: #fff; fill-opacity: 0.1; }
 .lade-wand { opacity: 0; transition: opacity 0.9s; }
 .lade-wand[data-zu] { opacity: 1; }
+.lade-weg { transition: opacity 0.6s; }
+.lade-weg[data-zu] { opacity: 0; }
 .gurte path { stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset 0.7s, opacity 0.2s; }
 .gurte.fest path { stroke-dashoffset: 0; opacity: 1; }
 .lade-balken { display: flex; height: 1.1rem; background: rgb(255 255 255 / 0.14); overflow: hidden; }
@@ -627,7 +629,7 @@ legend { padding: 0; font-family: var(--schrift-schild); font-weight: 740; font-
 .lade-balken b { background: var(--gelb); }
 .lade-balken i, .lade-balken b { transition: width 0.25s; }
 .lade .hinweis { color: #b6c6d8; }
-@media (max-width: 47.99rem) { .lade-bild { width: 128%; margin-left: -12%; } .lade { margin-inline: calc(-1 * var(--rand)); border-radius: 0; } }
+@media (max-width: 47.99rem) { .lade-bild { width: 128%; max-width: none; margin-left: -12%; } .lade { margin-inline: calc(-1 * var(--rand)); border-radius: 0; } }
 .schiene { overflow: hidden; padding-bottom: var(--s5); background: linear-gradient(#1c2136, var(--nacht) 70%); }
 .schiene > picture img { display: block; width: 100%; height: clamp(17rem, 35.5vw, 46rem); object-fit: cover; object-position: 78% 100%; }
 .schiene > .innen { display: grid; gap: var(--s3) var(--s5); padding-top: var(--s4); }

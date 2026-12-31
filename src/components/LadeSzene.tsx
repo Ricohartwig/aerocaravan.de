@@ -81,10 +81,10 @@ export function LadeSzene({ modelle, start }: { modelle: LadeModell[]; start?: s
         <rect x="-365" y="-262" width={W} height="262" fill="url(#l-himmel)" />
         <path d="M-365 0V-62C-280 -118 -190 -112 -90 -70S110 -26 220 -84 430 -142 560 -88V0Z" fill="#3c3f69" opacity=".75" />
         <path d="M-365 0V-26C-240 -52 -120 -40 10 -24S300 -48 560 -22V0Z" fill="#252c4e" />
-        <text x={(ende - 365) / 2} y="-48" textAnchor="middle" className="lade-zahl">{gewicht} kg</text>
+        <text x={(ende - 365) / 2} y="-48" textAnchor="middle" className="lade-zahl lade-weg" data-zu={zu ? "ja" : undefined}>{gewicht} kg</text>
         <rect x="-365" y="0" width={W} height="46" fill="#1b2136" />
         <ellipse cx={m.laenge * 44} cy="5" rx={m.laenge * 46} ry="7" fill="#070b14" opacity=".55" />
-        <path d={`M${-RAMPE - 8} 0L2 ${-BODEN}V${-BODEN + 7}L${-RAMPE + 24} 1Z`} fill="url(#l-rampe)" />
+        <path d={`M${-RAMPE - 8} 0L2 ${-BODEN}V${-BODEN + 7}L${-RAMPE + 24} 1Z`} fill="url(#l-rampe)" className="lade-weg" data-zu={zu ? "ja" : undefined} />
         <g ref={gruppe} transform={`translate(${ziel} ${-BODEN})`}>
           <image href={l.bild} x="-5" y={2 - l.h} width="230" height={l.h} />
           <g className={fest ? "gurte fest" : "gurte"} fill="none" stroke="#ff7a3c" strokeWidth="3.4" strokeLinecap="round">

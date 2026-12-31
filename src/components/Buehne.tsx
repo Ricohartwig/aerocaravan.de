@@ -9,7 +9,7 @@ const BILDER = ["0", "1", "2", "3", "4", "5"];
 const quelle = (nr: string, s: string) => ({ src: `/szenen/studio-${nr}-${s}-1440.avif`, srcSet: `/szenen/studio-${nr}-${s}-720.avif 720w, /szenen/studio-${nr}-${s}-1440.avif 1440w`, sizes: "(min-width: 75rem) 72rem, 110vw" });
 
 /** Vorführraum: Modell wählen, Hubdach öffnen, Nacht machen */
-export function Buehne({ modelle, start, einzeln }: { modelle: BuehnenModell[]; start?: string; einzeln?: boolean }) {
+export function Buehne({ modelle, start, einzeln, eilig = einzeln }: { modelle: BuehnenModell[]; start?: string; einzeln?: boolean; eilig?: boolean }) {
   const [i, setI] = useState(Math.max(0, modelle.findIndex((m) => m.slug === start)));
   const [bild, setBild] = useState(0);
   const [offen, setOffen] = useState(false);
@@ -53,7 +53,7 @@ export function Buehne({ modelle, start, einzeln }: { modelle: BuehnenModell[]; 
         <div className="podest-bild">
           {BILDER.map((s, j) => (j === 0 || bereit) && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={`${m.kurz}-${s}`} {...quelle(m.kurz, s)} width={1440} height={900} alt={j === 0 ? `${m.name}, Fahrhöhe ${m.hoehe}, 3D-Ansicht` : ""} loading={einzeln && j === 0 ? "eager" : "lazy"} fetchPriority={einzeln && j === 0 ? "high" : undefined} decoding="async" style={{ visibility: bild === j ? "visible" : "hidden", opacity: nacht && bild === 5 ? 0 : 1 }} />
+            <img key={`${m.kurz}-${s}`} {...quelle(m.kurz, s)} width={1440} height={900} alt={j === 0 ? `${m.name}, Fahrhöhe ${m.hoehe}, 3D-Ansicht` : ""} loading={eilig && j === 0 ? "eager" : "lazy"} fetchPriority={eilig && j === 0 ? "high" : undefined} decoding="async" style={{ visibility: bild === j ? "visible" : "hidden", opacity: nacht && bild === 5 ? 0 : 1 }} />
           ))}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {bereit && <img className="nachtbild" {...quelle(m.kurz, "n")} width={1440} height={900} alt="" loading="lazy" decoding="async" style={{ opacity: nacht && bild === 5 ? 1 : 0 }} />}

@@ -28,7 +28,7 @@ export default async function Seite({ params }: P) {
       </section>
       <section className="schau" aria-labelledby="schau">
         <h2 id="schau" className="unsichtbar">Modelle ansehen, Hubdach öffnen und Licht einschalten</h2>
-        <Buehne modelle={liste.map(fuerBuehne)} start={k.start} />
+        <Buehne modelle={liste.map(fuerBuehne)} start={k.start} eilig />
         <div className="innen"><p className="nach-schau"><Link className="textlink" href="/wohnwagen-vergleich">Zwei Modelle direkt vergleichen</Link><Link className="textlink" href="/garagen-check">Passt er in meine Garage?</Link></p></div>
       </section>
       <section className="abschnitt weiss">
