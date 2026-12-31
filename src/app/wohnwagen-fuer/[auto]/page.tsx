@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EAutoCheck } from "@/components/EAutoCheck";
-import { Brot, Faq, ModellKarte } from "@/components/Teile";
+import { Buehne } from "@/components/Buehne";
+import { Brot, Faq, fuerBuehne, ModellKarte } from "@/components/Teile";
 import { AUTO_SEITEN, autoSeite, V2L_KURZ } from "@/lib/autos";
-import { MODELLE } from "@/lib/modelle";
+import { modell, MODELLE } from "@/lib/modelle";
 import { passtAnhaengelast } from "@/lib/rechnen";
 import { meta, zahl } from "@/lib/site";
 
 type P = { params: Promise<{ auto: string }> };
+/** Abweichend vom Rechenweg, passend zum eigenen Tipp auf der Seite */
+const VORSCHLAG: Record<string, string> = { "tesla-model-3": "mini-freestyle-270", "kia-ev3": "mini-freestyle-270", "bmw-ix3": "silver-442", "audi-a6-e-tron": "silver-380" };
 export const dynamicParams = false;
 export const generateStaticParams = () => AUTO_SEITEN.map((a) => ({ auto: a.slug }));
 export async function generateMetadata({ params }: P) {
@@ -24,6 +27,8 @@ export default async function Seite({ params }: P) {
   const max = Math.max(...a.varianten.map((v) => v.al));
   const besteVariante = a.varianten.findIndex((v) => v.al === max);
   const passend = MODELLE.filter((m) => passtAnhaengelast(max, m.zgg, m.fahrbereit) !== "nein");
+  // Vorführung: das Modell aus dem Tipp, bei knapper Anhängelast der leichteste
+  const tipp = modell(VORSCHLAG[a.slug]) ?? modell(max >= 1200 ? "mini-freestyle-320" : max >= 1000 ? "mini-freestyle-290" : "mini-freestyle-270") ?? MODELLE[0];
   const fragen = [
     a.seite.frage,
     { f: `Welche Anhängelast hat der ${name}?`, a: `${a.varianten.map((v) => `${v.name}: ${zahl(v.al)} kg`).join(", ")}, jeweils gebremst.${a.stuetzlast ? ` Die Stützlast liegt bei ${a.stuetzlast} kg.` : ""} Verbindlich ist Feld O.1 im Fahrzeugschein.` },
@@ -49,6 +54,11 @@ export default async function Seite({ params }: P) {
             <p className="hinweis">Aktuelle Modelle, Stand Oktober 2026. Gebrauchte Autos dürfen oft weniger ziehen, schau in Feld O.1 im Fahrzeugschein.</p>
           </div>
         </div>
+      </section>
+      <section className="schau" aria-labelledby="tipp">
+        <div className="innen"><div className="kopf weit" style={{ marginBottom: 0 }}><h2 id="tipp">{tipp.name}: unser Vorschlag für den {a.modell}</h2><p>{tipp.fuerWen}. Öffne das Hubdach oder schalte das Licht ein.</p></div></div>
+        <Buehne modelle={[fuerBuehne(tipp)]} einzeln />
+        <div className="innen"><p className="nach-schau"><Link className="textlink" href={`/wohnwagen/${tipp.slug}`}>{tipp.name} ansehen</Link><Link className="textlink" href="/wohnwagen-vergleich">Mit anderen Modellen vergleichen</Link></p></div>
       </section>
       <section className="abschnitt dunst">
         <div className="innen"><div className="kopf weit"><h2>Reichweite und Führerschein mit dem {a.modell}</h2><p>Stell Akku, Verbrauch und Tempo auf deine Werte.</p></div><EAutoCheck startAuto={a.slug} startVariante={besteVariante} fest /></div>

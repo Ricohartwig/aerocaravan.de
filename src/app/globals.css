@@ -92,7 +92,7 @@ button, a, input, select, label { touch-action: manipulation; }
 /* Kopfzeile */
 .leiste { --leiste-grund: var(--nebel); position: sticky; top: 0; z-index: 40; background: var(--leiste-grund); color: var(--tinte); border-bottom: 1px solid var(--linie); transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
 .leiste.auf-bild { position: fixed; inset-inline: 0; }
-.leiste.klar { --leiste-grund: transparent; color: #fff; border-color: transparent; }
+.leiste.klar { --leiste-grund: transparent; background: linear-gradient(rgb(10 23 48 / 0.6), rgb(10 23 48 / 0)); color: #fff; border-color: transparent; }
 .leiste > .innen:not(.menue) { display: flex; align-items: center; gap: var(--s3); min-height: 4rem; }
 .marke { font-family: var(--schrift-schild); font-weight: 820; font-size: 1.85rem; line-height: 1; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; margin-right: auto; }
 .marke svg { width: 2.5rem; height: auto; }

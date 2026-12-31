@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { AUTO_SEITEN } from "@/lib/autos";
+import { KAUF } from "@/lib/kauf";
 import { FLACH, MODELLE } from "@/lib/modelle";
 import { PAKETE } from "@/lib/pakete";
 import { ARTIKEL } from "@/lib/ratgeber";
@@ -7,7 +8,7 @@ import { SITE_URL, STAND } from "@/lib/site";
 import { LEISTUNGEN } from "@/lib/werkstatt";
 export const PFADE = [
   "", "/wohnwagen", "/umbau", "/v2l", "/e-auto-check", "/konfigurator", "/wohnwagen-fuer", "/ratgeber", "/kontakt", "/e-auto-anhaengelast", "/garagen-check", "/wohnwagen-vergleich", "/werkstatt-dresden",
-  ...MODELLE.map((m) => `/wohnwagen/${m.slug}`), ...PAKETE.map((p) => `/umbau/${p.slug}`), ...LEISTUNGEN.map((l) => `/umbau/${l.slug}`),
+  ...MODELLE.map((m) => `/wohnwagen/${m.slug}`), ...KAUF.map((k) => `/wohnwagen-kaufen/${k.slug}`), ...PAKETE.map((p) => `/umbau/${p.slug}`), ...LEISTUNGEN.map((l) => `/umbau/${l.slug}`),
   ...AUTO_SEITEN.map((a) => `/wohnwagen-fuer/${a.slug}`), ...ARTIKEL.map((a) => `/ratgeber/${a.slug}`),
 ];
 export default function sitemap(): MetadataRoute.Sitemap {

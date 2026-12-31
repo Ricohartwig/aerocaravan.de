@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Buehne } from "@/components/Buehne";
 import { GaragenCheck } from "@/components/GaragenCheck";
 import { Brot, Faq, fuerBuehne, JsonLd } from "@/components/Teile";
+import { kaufFuer } from "@/lib/kauf";
+import { artikel } from "@/lib/ratgeber";
 import { AUTOS } from "@/lib/autos";
 import { MODELLE, modell } from "@/lib/modelle";
 import { PAKETE } from "@/lib/pakete";
@@ -141,6 +143,14 @@ export default async function Seite({ params }: P) {
         </section>
       )}
       <section className="abschnitt"><div className="innen"><Faq titel={`Fragen zum ${m.name}`} fragen={m.faq} /></div></section>
+      {!x4 && (
+        <section className="abschnitt dunst">
+          <div className="innen stapel-3"><h2>Mehr zum Thema</h2><ul className="linkliste">
+            {kaufFuer(m.slug).slice(0, 3).map((k) => <li key={k.slug}><Link href={`/wohnwagen-kaufen/${k.slug}`}>{k.h1.replace(" kaufen", "")}</Link></li>)}
+            {["tempo-100-wohnwagen-elektroauto", "stuetzlast-elektroauto-wohnwagen", "wohnwagen-garage-masse"].map(artikel).filter((x) => x !== undefined).map((x) => <li key={x.slug}><Link href={`/ratgeber/${x.slug}`}>{x.titel}</Link></li>)}
+          </ul></div>
+        </section>
+      )}
 
       <JsonLd daten={{
         "@context": "https://schema.org", "@type": "Product", name: m.name, alternateName: m.alt, category: "Wohnwagen",

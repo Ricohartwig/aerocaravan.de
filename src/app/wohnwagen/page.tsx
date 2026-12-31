@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Buehne } from "@/components/Buehne";
 import { ModellReihe } from "@/components/ModellReihe";
 import { Brot, fest, fuerBuehne, ModellKarte } from "@/components/Teile";
+import { KAUF } from "@/lib/kauf";
 import { FLACH, MODELLE } from "@/lib/modelle";
 import { euro, kg, meta, meter, zahl } from "@/lib/site";
 
@@ -26,6 +27,9 @@ export default function Seite() {
       <section className="schau" aria-labelledby="schau"><h2 id="schau" className="unsichtbar">Hubdach öffnen und Licht einschalten</h2><Buehne modelle={FLACH.map(fuerBuehne)} start="mini-freestyle-290" /><div className="innen"><p className="nach-schau"><Link className="textlink" href="/wohnwagen-vergleich">Zwei Modelle direkt vergleichen</Link><Link className="textlink" href="/garagen-check">Passt er in meine Garage?</Link></p></div></section>
       <section className="abschnitt weiss">
         <div className="innen"><div className="kopf"><h2>Die Modelle im Einzelnen</h2></div><div className="modelle">{MODELLE.map((m) => <ModellKarte key={m.slug} m={m} />)}</div></div>
+      </section>
+      <section className="abschnitt dunst">
+        <div className="innen stapel-3"><h2>Was ist dir wichtig?</h2><ul className="linkliste">{KAUF.map((k) => <li key={k.slug}><Link href={`/wohnwagen-kaufen/${k.slug}`}>{k.h1.replace(" kaufen", "")}</Link></li>)}</ul></div>
       </section>
       <section className="abschnitt">
         <div className="innen stapel-3">

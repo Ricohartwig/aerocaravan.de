@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Szene } from "@/components/Szene";
-import { Brot } from "@/components/Teile";
+import { Brot, fest } from "@/components/Teile";
 import { ARTIKEL, type Artikel } from "@/lib/ratgeber";
 import { meta } from "@/lib/site";
 
@@ -22,7 +22,7 @@ export default function Seite() {
             <Szene name={bild} eilig={i === 0} alt="" sizes="(min-width: 60rem) 45vw, 100vw" className={bild.startsWith("studio") ? "frei" : undefined} />
             <div>
               <h2>{thema}</h2>
-              <ul>{ARTIKEL.filter((a) => a.thema === thema).map((a) => <li key={a.slug}><h3><Link href={`/ratgeber/${a.slug}`}>{a.titel}</Link></h3><p className="leise">{a.beschreibung}</p></li>)}</ul>
+              <ul>{ARTIKEL.filter((a) => a.thema === thema).map((a) => <li key={a.slug}><h3><Link href={`/ratgeber/${a.slug}`}>{fest(a.titel)}</Link></h3><p className="leise">{a.beschreibung}</p></li>)}</ul>
             </div>
           </section>
         ))}

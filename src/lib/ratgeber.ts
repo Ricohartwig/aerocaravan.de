@@ -1,3 +1,5 @@
+import { MEHR } from "./ratgeber-mehr";
+
 export type Block =
   | { t: "h"; text: string }
   | { t: "p"; text: string }
@@ -414,6 +416,7 @@ export const ARTIKEL: Artikel[] = [
     ],
     weiter: ["reichweite-mit-wohnwagen", "wohnwagen-mit-elektroauto-ziehen", "6-ampere-campingplatz"],
   },
+  ...MEHR,
 ];
 
 export const artikel = (slug: string) => ARTIKEL.find((a) => a.slug === slug);

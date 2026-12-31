@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { AkkuRennen } from "@/components/AkkuRennen";
+import { AkkuSimulator } from "@/components/AkkuSimulator";
+import { GaragenCheck } from "@/components/GaragenCheck";
+import { Roentgen, type Ort } from "@/components/Roentgen";
 import { Szene } from "@/components/Szene";
 import { Brot, Faq, fest, JsonLd } from "@/components/Teile";
+import { WindSzene } from "@/components/WindSzene";
+import { FLACH } from "@/lib/modelle";
 import { ARTIKEL, artikel, type Artikel, type Block } from "@/lib/ratgeber";
 import { meta, SITE_URL, STAND, STAND_TEXT } from "@/lib/site";
 
@@ -14,7 +21,28 @@ export async function generateMetadata({ params }: P) {
 }
 
 const BILD: Record<Artikel["thema"], string> = { Reichweite: "held", "V2L & Strom": "platz-b", "Kauf & Recht": "held", "Camping-Praxis": "platz-a" };
+/** Eigenes Titelbild je Artikel, sonst das Bild zum Thema */
+const EIGEN: Record<string, string> = {
+  "hubdach-wohnwagen-vorteile": "studio-290-5", "wohnwagen-garage-masse": "studio-290-0", "wohnwagen-bis-750-kg": "studio-270-0", "auflastung-mini-wohnwagen": "studio-320-0",
+  "lithium-batterie-wohnwagen-nachruesten": "technik", "solaranlage-wohnwagen-nachruesten": "technik", "wohnwagen-umbau-kosten": "technik", "gasfrei-campen": "technik",
+  "wohnwagen-heizen-ohne-gas": "platz-c", "wohnwagen-klimaanlage-elektroauto": "platz-a", "ladestopp-mit-wohnwagen": "held",
+};
 const anker = (t: string) => t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Passende Szene zum Ausprobieren unter dem Artikel */
+type Probe = { titel: string; text: string; szene: ReactNode; breit?: boolean };
+const wind: Probe = { titel: "Schau dir den Unterschied im Wind an", text: "Oben strömt die Luft über einen flachen, unten über einen üblich hohen Wohnwagen. Die Luft ist schematisch gezeichnet.", szene: <WindSzene />, breit: true };
+const rennen: Probe = { titel: "Probier das Tempo selbst aus", text: "Beide Gespanne starten mit 77\u00a0kWh und fahren von 100 auf 10\u00a0%. Berechnet aus den Messwerten von CARAVANING und promobil, kein Fahrtest.", szene: <AkkuRennen />, breit: true };
+const akku: Probe = { titel: "Spiel deinen Tag am Stellplatz durch", text: "Wähle Akku und Geräte, lass die Zeit laufen und schalte V2L ein und aus.", szene: <AkkuSimulator /> };
+const garage: Probe = { titel: "Park den Wohnwagen in deiner Garage", text: "Stell Höhe, Breite und Länge ein. Du siehst sofort, wie viel Luft bleibt.", szene: <GaragenCheck modelle={FLACH.map(({ slug, name, kurz, hoehe, breite, laenge }) => ({ slug, name, kurz, hoehe, breite, laenge }))} start="mini-freestyle-290" /> };
+const blick = (startOrt: Ort): Probe => ({ titel: "Schau in den umgebauten Wohnwagen", text: "Tippe auf einen Punkt und sieh, was wir dort einbauen.", szene: <Roentgen startOrt={startOrt} /> });
+const PROBE: Record<string, Probe> = {
+  "wohnwagen-mit-elektroauto-ziehen": wind, "hubdach-wohnwagen-vorteile": wind,
+  "reichweite-mit-wohnwagen": rennen, "tempo-100-wohnwagen-elektroauto": rennen, "ladestopp-mit-wohnwagen": rennen,
+  "wohnwagen-garage-masse": garage,
+  "was-ist-v2l": akku, "6-ampere-campingplatz": akku, "wohnwagen-klimaanlage-elektroauto": akku, "lithium-batterie-wohnwagen-nachruesten": akku,
+  "solaranlage-wohnwagen-nachruesten": blick("solar"), "wohnwagen-heizen-ohne-gas": blick("heizung"), "wohnwagen-umbau-kosten": blick("akku"), "gasfrei-campen": blick("induktion"),
+};
 
 function B({ b }: { b: Block }) {
   switch (b.t) {
@@ -33,6 +61,8 @@ function B({ b }: { b: Block }) {
 export default async function Seite({ params }: P) {
   const a = artikel((await params).slug);
   if (!a) notFound();
+  const probe = PROBE[a.slug];
+  const bild = EIGEN[a.slug] ?? BILD[a.thema];
   return (
     <>
       <Brot pfad={[{ name: "Ratgeber", href: "/ratgeber" }, { name: a.titel, href: `/ratgeber/${a.slug}` }]} />
@@ -41,7 +71,7 @@ export default async function Seite({ params }: P) {
           <h1 style={{ fontSize: "clamp(2.4rem, 1.6rem + 3.6vw, 4.25rem)" }}>{fest(a.titel)}</h1>
           <p className="klein leise">CarWo Dresden, Stand <time dateTime={STAND}>{STAND_TEXT}</time></p>
           <p className="kurz">{a.kurzantwort}</p>
-          <Szene name={BILD[a.thema]} eilig alt="" sizes="(min-width: 48rem) 44rem, 100vw" className="artikel-bild" />
+          <Szene name={bild} eilig alt="" sizes="(min-width: 48rem) 44rem, 100vw" className={bild.startsWith("studio") ? "artikel-bild frei" : "artikel-bild"} />
           {a.bloecke.map((b, i) => <B key={i} b={b} />)}
           {a.quellen && <section><h2 style={{ fontSize: "1.75rem" }}>Quellen</h2><ul className="punkte klein" style={{ marginTop: "0.75rem" }}>{a.quellen.map((q) => <li key={q.url}><a href={q.url} rel="noopener">{q.name}</a></li>)}</ul></section>}
         </article>
@@ -51,6 +81,12 @@ export default async function Seite({ params }: P) {
           <Link className="knopf" href="/e-auto-check">Mein E-Auto prüfen</Link>
         </aside>
       </div>
+      {probe && (
+        <section className={probe.breit ? "abschnitt dunkel windkanal" : probe === garage ? "abschnitt" : "abschnitt dunkel"} aria-labelledby="probe">
+          <div className="innen"><div className="kopf weit"><h2 id="probe">{probe.titel}</h2><p>{probe.text}</p></div>{!probe.breit && probe.szene}</div>
+          {probe.breit && probe.szene}
+        </section>
+      )}
       <section className="abschnitt weiss"><div className="innen"><Faq titel="Kurz gefragt" fragen={a.faq} /></div></section>
       <section className="abschnitt"><div className="innen stapel-3"><h2>Passt dazu</h2><ul className="linkliste">{a.weiter.map((s) => artikel(s)).filter((x) => x !== undefined).map((x) => <li key={x.slug}><Link href={`/ratgeber/${x.slug}`}>{x.titel}</Link></li>)}</ul></div></section>
       <JsonLd daten={{ "@context": "https://schema.org", "@type": "Article", headline: a.titel, description: a.beschreibung, datePublished: STAND, dateModified: STAND, inLanguage: "de-DE", mainEntityOfPage: `${SITE_URL}/ratgeber/${a.slug}`, image: `${SITE_URL}/og.jpg`, author: { "@id": `${SITE_URL}/#carwo` }, publisher: { "@id": `${SITE_URL}/#carwo` }, ...(a.quellen ? { citation: a.quellen.map((q) => q.url) } : {}) }} />
