@@ -1,0 +1,18 @@
+/* SVG-Erzeugung des CarWo Logos für Dokumente / Verträge */
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 112" width="400" height="112">
+  <rect width="400" height="112" fill="none"/>
+  
+  <!-- CarWo Markenzeichen / Schriftzug -->
+  <text x="15" y="62" font-family="'Montserrat', 'Helvetica', 'Arial', sans-serif" font-size="52" font-weight="900" fill="#004B87" letter-spacing="-1">CarWo</text>
+  
+  <!-- Slogan / Untertitel -->
+  <text x="18" y="85" font-family="'Open Sans', 'Helvetica', 'Arial', sans-serif" font-size="14" font-weight="700" fill="#C84B31" letter-spacing="2">DRESDEN</text>
+  <text x="18" y="102" font-family="'Open Sans', 'Helvetica', 'Arial', sans-serif" font-size="11" font-weight="600" fill="#555555">Wohnmobil Verleih &amp; Verkauf</text>
+  
+  <!-- Dekorative Design-Linie -->
+  <line x1="210" y1="25" x2="210" y2="95" stroke="#C84B31" stroke-width="3" stroke-linecap="round"/>
+  
+  <text x="225" y="50" font-family="'Open Sans', 'Helvetica', 'Arial', sans-serif" font-size="13" font-weight="700" fill="#004B87">CarWo Center Dresden</text>
+  <text x="225" y="70" font-family="'Open Sans', 'Helvetica', 'Arial', sans-serif" font-size="11" font-weight="400" fill="#444444">Am Galgenberg 46</text>
+  <text x="225" y="86" font-family="'Open Sans', 'Helvetica', 'Arial', sans-serif" font-size="11" font-weight="400" fill="#444444">01257 Dresden</text>
+</svg>
