@@ -28,7 +28,7 @@ export default function Seite() {
         <div className="knoepfe"><Link className="knopf" href="/kontakt?thema=umbau">Umbau anfragen</Link><a className="knopf knopf-2" href={`tel:${FIRMA.telLink}`}>{FIRMA.tel}</a></div>
       </SeitenKopf>
       <section className="abschnitt weiss">
-        <div className="innen"><div className="kopf"><h2>Das bauen wir um</h2></div><ul className="linkliste gross">{LEISTUNGEN.map((l) => <li key={l.slug}><Link href={`/umbau/${l.slug}`}>{l.name}</Link></li>)}</ul></div>
+        <div className="innen"><div className="kopf"><h2>Das bauen wir um</h2></div><ul className="linkliste gross">{LEISTUNGEN.map((l) => <li key={l.slug}><Link href={`/umbau/${l.slug}`}>{l.name}</Link></li>)}<li><Link href="/wohnwagen-motorradschiene">Motorradschiene einbauen</Link></li></ul></div>
       </section>
       <section className="abschnitt">
         <div className="innen zwei">

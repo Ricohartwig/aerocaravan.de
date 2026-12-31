@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Buehne } from "@/components/Buehne";
 import { GaragenCheck } from "@/components/GaragenCheck";
 import { Brot, Faq, fuerBuehne, JsonLd } from "@/components/Teile";
+import { Schiene } from "@/components/Schiene";
+import { LADE_MODELLE } from "@/lib/laden";
 import { kaufFuer } from "@/lib/kauf";
 import { artikel } from "@/lib/ratgeber";
 import { AUTOS } from "@/lib/autos";
@@ -84,6 +86,8 @@ export default async function Seite({ params }: P) {
           </div>
         </div>
       </section>
+
+      {LADE_MODELLE.some((x) => x.slug === m.slug) && <Schiene modell={m.name} />}
 
       {x4 && (
         <section className="abschnitt dunst">

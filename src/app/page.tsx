@@ -10,6 +10,7 @@ import { GaragenCheck } from "@/components/GaragenCheck";
 import { Held } from "@/components/Held";
 import { NachtSzene } from "@/components/NachtSzene";
 import { Roentgen } from "@/components/Roentgen";
+import { Schiene } from "@/components/Schiene";
 import { Szene } from "@/components/Szene";
 import { Faq, fuerBuehne } from "@/components/Teile";
 import { WindSzene } from "@/components/WindSzene";
@@ -92,6 +93,8 @@ export default function Start() {
           <GaragenCheck modelle={FLACH.map(({ slug, name, kurz, hoehe, breite, laenge }) => ({ slug, name, kurz, hoehe, breite, laenge }))} start="mini-freestyle-290" />
         </div>
       </section>
+
+      <Schiene />
 
       <section className="x4" aria-labelledby="x4">
         <Image src="/bilder/x4-ausgefahren.webp" width={1536} height={931} sizes="100vw" alt="Ausgefahrener Beauer X4 auf einer Wiese am Fluss" />

@@ -16,3 +16,5 @@ node export.mjs                                    # AVIF/WebP nach public/szene
 
 `kabel.py` gibt den Kabelverlauf für `src/components/Kabel.tsx` aus. Mit dem Zusatz `test` rechnet jedes Skript eine kleine Vorschau.
 Umgebungslicht in `hdr/`: Poly Haven über @pmndrs/assets, Lizenz CC0.
+
+`motorrad.py` baut Motorrad, E-Bikes und den gläsernen Mini Freestyle mit Schiene (Seite /wohnwagen-motorradschiene).

@@ -93,12 +93,13 @@ export const PAKETE: Paket[] = [
 
 export const paket = (slug: string) => PAKETE.find((p) => p.slug === slug);
 
-export type Extra = { id: string; name: string; /** fehlt, wenn kein Herstellerwert vorliegt */ kg?: number; preis?: number; nur?: "x4" | "flach" };
+export type Extra = { id: string; name: string; /** fehlt, wenn kein Herstellerwert vorliegt */ kg?: number; preis?: number; nur?: "x4" | "flach"; /** nur für diese Modelle */ modelle?: string[] };
 export const EXTRAS: Extra[] = [
   { id: "markise", name: "Markise", kg: 15, nur: "flach" },
   { id: "komfort", name: "Komfort-Paket mit Wassertanks", kg: 9, nur: "flach" },
   { id: "sicherheit", name: "Safety-Paket mit Antischlingerkupplung", kg: 24, nur: "flach" },
   { id: "mover", name: "Rangierhilfe", kg: 30, nur: "flach" },
+  { id: "schiene", name: "Motorrad- und Fahrradschiene bis 250 kg", nur: "flach", modelle: ["mini-freestyle-270", "mini-freestyle-320"] },
   { id: "clesana", name: "Wasserlose Toilette Clesana C1", kg: 14, nur: "flach" },
   { id: "x4-klima", name: "Klimaanlage mit Heizfunktion", kg: 21, preis: 3320, nur: "x4" },
   { id: "x4-mover", name: "Rangierhilfe mit zwei Motoren", preis: 1920, nur: "x4" },

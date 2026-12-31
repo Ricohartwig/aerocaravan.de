@@ -95,7 +95,7 @@ export const KAUF: Kauf[] = [
     slug: "wohnwagen-fuer-e-bikes", name: "Für E-Bikes", h1: "Wohnwagen für E-Bikes: Räder innen statt auf der Deichsel",
     metaTitel: "Wohnwagen für E-Bikes: Hecktür statt Fahrradträger",
     beschreibung: "Mini Freestyle 270 und 320 haben eine große Hecktür. So fahren E-Bikes innen mit, geschützt vor Regen und ohne Fahrtwind.",
-    intro: "Zwei Modelle haben eine große Tür im Heck. Du schiebst die Räder hinein, zurrst sie fest und fährst los. Auf der Deichsel bleibt nichts im Wind stehen.",
+    intro: "Zwei Modelle haben eine große Tür im Heck. Auf Wunsch bauen wir dir eine Schiene ein. Du schiebst die Räder hinein, zurrst sie fest und fährst los. Auf der Deichsel bleibt nichts im Wind stehen.",
     modelle: ["mini-freestyle-270", "mini-freestyle-320"], start: "mini-freestyle-320",
     spalte: "Zuladung ab Werk, mit Auflastung", wert: (m) => `${m.zgg - m.fahrbereit} kg, ${m.zggMax - m.fahrbereit} kg`,
     punkte: [

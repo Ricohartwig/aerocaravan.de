@@ -1,3 +1,4 @@
+import { HELFER } from "./ratgeber-helfer";
 import { MEHR } from "./ratgeber-mehr";
 
 export type Block =
@@ -417,6 +418,7 @@ export const ARTIKEL: Artikel[] = [
     weiter: ["reichweite-mit-wohnwagen", "wohnwagen-mit-elektroauto-ziehen", "6-ampere-campingplatz"],
   },
   ...MEHR,
+  ...HELFER,
 ];
 
 export const artikel = (slug: string) => ARTIKEL.find((a) => a.slug === slug);

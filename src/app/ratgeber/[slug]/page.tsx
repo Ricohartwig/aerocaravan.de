@@ -25,7 +25,7 @@ const BILD: Record<Artikel["thema"], string> = { Reichweite: "held", "V2L & Stro
 const EIGEN: Record<string, string> = {
   "hubdach-wohnwagen-vorteile": "studio-290-5", "wohnwagen-garage-masse": "studio-290-0", "wohnwagen-bis-750-kg": "studio-270-0", "auflastung-mini-wohnwagen": "studio-320-0",
   "lithium-batterie-wohnwagen-nachruesten": "technik", "solaranlage-wohnwagen-nachruesten": "technik", "wohnwagen-umbau-kosten": "technik", "gasfrei-campen": "technik",
-  "wohnwagen-heizen-ohne-gas": "platz-c", "wohnwagen-klimaanlage-elektroauto": "platz-a", "ladestopp-mit-wohnwagen": "held",
+  "wohnwagen-heizen-ohne-gas": "platz-c", "wohnwagen-klimaanlage-elektroauto": "platz-a", "wintercamping-elektroauto-wohnwagen": "platz-d", "wohnwagen-kuehlschrank-ohne-gas": "technik", "gebrauchten-wohnwagen-fuer-elektroauto-umbauen": "technik", "ladestopp-mit-wohnwagen": "held",
 };
 const anker = (t: string) => t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -41,7 +41,7 @@ const PROBE: Record<string, Probe> = {
   "reichweite-mit-wohnwagen": rennen, "tempo-100-wohnwagen-elektroauto": rennen, "ladestopp-mit-wohnwagen": rennen,
   "wohnwagen-garage-masse": garage,
   "was-ist-v2l": akku, "6-ampere-campingplatz": akku, "wohnwagen-klimaanlage-elektroauto": akku, "lithium-batterie-wohnwagen-nachruesten": akku,
-  "solaranlage-wohnwagen-nachruesten": blick("solar"), "wohnwagen-heizen-ohne-gas": blick("heizung"), "wohnwagen-umbau-kosten": blick("akku"), "gasfrei-campen": blick("induktion"),
+  "solaranlage-wohnwagen-nachruesten": blick("solar"), "wohnwagen-heizen-ohne-gas": blick("heizung"), "wohnwagen-umbau-kosten": blick("akku"), "gasfrei-campen": blick("induktion"), "wintercamping-elektroauto-wohnwagen": akku, "wohnwagen-kuehlschrank-ohne-gas": akku, "gebrauchten-wohnwagen-fuer-elektroauto-umbauen": blick("anschluss"),
 };
 
 function B({ b }: { b: Block }) {

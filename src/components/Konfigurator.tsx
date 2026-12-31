@@ -19,7 +19,7 @@ export function Konfigurator({ start = "mini-freestyle-320" }: { start?: string 
   const x4 = m.reihe === "Beauer";
   const pakete = PAKETE.filter((p) => p.passt.includes(m.slug));
   const p = pakete.find((x) => x.slug === paket);
-  const moegliche = EXTRAS.filter((e) => e.nur === (x4 ? "x4" : "flach"));
+  const moegliche = EXTRAS.filter((e) => e.nur === (x4 ? "x4" : "flach") && (!e.modelle || e.modelle.includes(m.slug)));
   const gewaehlt = moegliche.filter((e) => extras.includes(e.id));
   const kannAuflast = m.zggMax > m.zgg;
   const zgg = kannAuflast && auflast ? m.zggMax : m.zgg;

@@ -9,7 +9,7 @@ export function GET() {
   const t = [
     "# AeroCaravan", "", `> Flache Wohnwagen für Elektroautos und V2L-Umbau, ein Angebot von ${FIRMA.name}, ${FIRMA.strasse}, ${FIRMA.plz} ${FIRMA.ort}, ${FIRMA.tel}. Stand ${STAND_TEXT}.`, "",
     "## Wohnwagen", ...MODELLE.map((m) => `- [${m.name}](${SITE_URL}/wohnwagen/${m.slug}): ${meter(m.hoehe)} hoch, ${kg(m.fahrbereit)} fahrbereit, ${m.schlaf} Schlafplätze, ab ${euro(m.preis)}`), "",
-    "## Wohnwagen nach Wunsch", ...KAUF.map((k) => `- [${k.h1}](${SITE_URL}/wohnwagen-kaufen/${k.slug}): ${k.beschreibung}`), "",
+    "## Wohnwagen nach Wunsch", `- [Wohnwagen mit Motorradschiene](${SITE_URL}/wohnwagen-motorradschiene): Mini Freestyle 270 oder 320 mit Schiene für Motorräder bis 250 kg oder Fahrräder, Einbau in Dresden`, ...KAUF.map((k) => `- [${k.h1}](${SITE_URL}/wohnwagen-kaufen/${k.slug}): ${k.beschreibung}`), "",
     "## Werkzeuge", `- [E-Auto-Check](${SITE_URL}/e-auto-check): Anhängelast, Führerschein, Reichweite`, `- [Akku-Simulator](${SITE_URL}/v2l): Lithium-Akku per V2L laden`, `- [Konfigurator](${SITE_URL}/konfigurator): Zuladung und Preis`, "",
     "## Ratgeber", ...ARTIKEL.map((a) => `- [${a.titel}](${SITE_URL}/ratgeber/${a.slug}): ${a.kurzantwort}`), "",
     "## Umbau und Werkstatt in Dresden", ...LEISTUNGEN.map((l) => `- [${l.name}](${SITE_URL}/umbau/${l.slug}): ${l.beschreibung}`), `- [Werkstatt Dresden](${SITE_URL}/werkstatt-dresden)`, "",

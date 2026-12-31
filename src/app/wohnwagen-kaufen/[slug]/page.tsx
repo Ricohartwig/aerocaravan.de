@@ -55,6 +55,7 @@ export default async function Seite({ params }: P) {
         <div className="innen stapel-3">
           <h2>Weitersuchen</h2>
           <ul className="linkliste">
+            <li><Link href="/wohnwagen-motorradschiene">Wohnwagen mit Motorradschiene bis 250 kg</Link></li>
             {KAUF.filter((x) => x.slug !== k.slug).map((x) => <li key={x.slug}><Link href={`/wohnwagen-kaufen/${x.slug}`}>{x.h1.replace(" kaufen", "")}</Link></li>)}
             {k.ratgeber.map(artikel).filter((x) => x !== undefined).map((x) => <li key={x.slug}><Link href={`/ratgeber/${x.slug}`}>{x.titel}</Link></li>)}
           </ul>

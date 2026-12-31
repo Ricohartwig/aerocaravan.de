@@ -29,7 +29,7 @@ export default function Seite() {
         <div className="innen"><div className="kopf"><h2>Die Modelle im Einzelnen</h2></div><div className="modelle">{MODELLE.map((m) => <ModellKarte key={m.slug} m={m} />)}</div></div>
       </section>
       <section className="abschnitt dunst">
-        <div className="innen stapel-3"><h2>Was ist dir wichtig?</h2><ul className="linkliste">{KAUF.map((k) => <li key={k.slug}><Link href={`/wohnwagen-kaufen/${k.slug}`}>{k.h1.replace(" kaufen", "")}</Link></li>)}</ul></div>
+        <div className="innen stapel-3"><h2>Was ist dir wichtig?</h2><ul className="linkliste"><li><Link href="/wohnwagen-motorradschiene">Wohnwagen mit Motorradschiene bis 250 kg</Link></li>{KAUF.map((k) => <li key={k.slug}><Link href={`/wohnwagen-kaufen/${k.slug}`}>{k.h1.replace(" kaufen", "")}</Link></li>)}</ul></div>
       </section>
       <section className="abschnitt">
         <div className="innen stapel-3">
