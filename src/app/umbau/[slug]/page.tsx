@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Roentgen } from "@/components/Roentgen";
 import { Brot, Faq, JsonLd } from "@/components/Teile";
 import { modell } from "@/lib/modelle";
 import { PAKETE, paket } from "@/lib/pakete";
@@ -21,11 +22,12 @@ export default async function Seite({ params }: P) {
     <>
       <Brot pfad={[{ name: "V2L-Umbau", href: "/umbau" }, { name: p.name, href: `/umbau/${p.slug}` }]} />
       <section className="innen" style={{ paddingBottom: "var(--s5)" }}>
-        <div className="kopf"><h1>{p.name}: {p.kurz}</h1><p>{p.ziel}</p></div>
+        <div className="kopf weit"><h1>{p.name}: {p.kurz}</h1><p>{p.ziel}</p></div>
         <div className="knoepfe"><Link className="knopf" href={`/kontakt?thema=umbau&notiz=${encodeURIComponent(`Ich interessiere mich für den Umbau „${p.name}“. Mein Wohnwagen (Marke, Modell, Baujahr): `)}`}>Preis für meinen Wohnwagen anfragen</Link></div>
       </section>
       <section className="abschnitt dunkel">
-        <div className="innen kabel zwei">
+        {p.slug !== "ev-signature" && <div className="innen" style={{ marginBottom: "var(--s5)" }}><Roentgen start={p.slug} fest /></div>}
+        <div className="innen zwei">
           <div className="stapel-3"><h2>Das bringt dir der Umbau</h2><ul className="punkte">{p.leistet.map((l) => <li key={l}>{l}</li>)}</ul>{p.grenze && <p className="leise">{p.grenze}</p>}<p className="leise zahl">Dein Wohnwagen wird {p.kg > 0 ? `${p.kg} kg schwerer` : `${-p.kg} kg leichter`}{p.kgHinweis ? `, ${p.kgHinweis}` : ""}.</p></div>
           <div className="stapel"><h2>Das bauen wir ein</h2><table><tbody>{p.teile.map((t) => <tr key={t.name}><th scope="row" style={{ borderColor: "#2c4a74" }}>{t.name}</th><td style={{ borderColor: "#2c4a74" }}>{t.nutzen}</td></tr>)}</tbody></table></div>
         </div>

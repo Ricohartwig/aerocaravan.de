@@ -55,8 +55,8 @@ export function EAutoCheck({ startAuto = "skoda-elroq", startVariante, fest }: {
   )}`;
 
   return (
-    <div className="zwei">
-      <div className="stapel-3">
+    <div className="check">
+      <div className="check-ein">
         <div className="felder">
           {!fest && (
             <div className="feld">
@@ -99,7 +99,7 @@ export function EAutoCheck({ startAuto = "skoda-elroq", startVariante, fest }: {
         </div>
       </div>
 
-      <div className="stapel-3" aria-live="polite">
+      <div className="check-aus dunkel" aria-live="polite">
         <div className="balken zahl">
           <h3>So weit kommst du von 100 auf 10&nbsp;% Akku</h3>
           {zeilen.map((z) => (

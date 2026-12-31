@@ -34,7 +34,7 @@ const firma = {
       telephone: FIRMA.telLink,
       email: FIRMA.mail,
       vatID: FIRMA.ustId,
-      image: `${SITE_URL}/og.png`,
+      image: `${SITE_URL}/og.jpg`,
       address: { "@type": "PostalAddress", streetAddress: FIRMA.strasse, postalCode: FIRMA.plz, addressLocality: FIRMA.ort, addressRegion: "Sachsen", addressCountry: "DE" },
       openingHoursSpecification: [
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },

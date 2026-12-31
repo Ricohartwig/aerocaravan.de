@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Szene } from "@/components/Szene";
 import { Brot, Faq, fest, JsonLd } from "@/components/Teile";
-import { ARTIKEL, artikel, type Block } from "@/lib/ratgeber";
+import { ARTIKEL, artikel, type Artikel, type Block } from "@/lib/ratgeber";
 import { meta, SITE_URL, STAND, STAND_TEXT } from "@/lib/site";
 
 type P = { params: Promise<{ slug: string }> };
@@ -12,6 +13,7 @@ export async function generateMetadata({ params }: P) {
   return a ? { ...meta({ title: a.metaTitel, description: a.beschreibung, path: `/ratgeber/${a.slug}`, artikel: true }), title: { absolute: a.metaTitel } } : {};
 }
 
+const BILD: Record<Artikel["thema"], string> = { Reichweite: "held", "V2L & Strom": "platz-b", "Kauf & Recht": "held", "Camping-Praxis": "platz-a" };
 const anker = (t: string) => t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function B({ b }: { b: Block }) {
@@ -39,6 +41,7 @@ export default async function Seite({ params }: P) {
           <h1 style={{ fontSize: "clamp(2.4rem, 1.6rem + 3.6vw, 4.25rem)" }}>{fest(a.titel)}</h1>
           <p className="klein leise">CarWo Dresden, Stand <time dateTime={STAND}>{STAND_TEXT}</time></p>
           <p className="kurz">{a.kurzantwort}</p>
+          <Szene name={BILD[a.thema]} eilig alt="" sizes="(min-width: 48rem) 44rem, 100vw" className="artikel-bild" />
           {a.bloecke.map((b, i) => <B key={i} b={b} />)}
           {a.quellen && <section><h2 style={{ fontSize: "1.75rem" }}>Quellen</h2><ul className="punkte klein" style={{ marginTop: "0.75rem" }}>{a.quellen.map((q) => <li key={q.url}><a href={q.url} rel="noopener">{q.name}</a></li>)}</ul></section>}
         </article>
@@ -50,7 +53,7 @@ export default async function Seite({ params }: P) {
       </div>
       <section className="abschnitt weiss"><div className="innen"><Faq titel="Kurz gefragt" fragen={a.faq} /></div></section>
       <section className="abschnitt"><div className="innen stapel-3"><h2>Passt dazu</h2><ul className="linkliste">{a.weiter.map((s) => artikel(s)).filter((x) => x !== undefined).map((x) => <li key={x.slug}><Link href={`/ratgeber/${x.slug}`}>{x.titel}</Link></li>)}</ul></div></section>
-      <JsonLd daten={{ "@context": "https://schema.org", "@type": "Article", headline: a.titel, description: a.beschreibung, datePublished: STAND, dateModified: STAND, inLanguage: "de-DE", mainEntityOfPage: `${SITE_URL}/ratgeber/${a.slug}`, image: `${SITE_URL}/og.png`, author: { "@id": `${SITE_URL}/#carwo` }, publisher: { "@id": `${SITE_URL}/#carwo` }, ...(a.quellen ? { citation: a.quellen.map((q) => q.url) } : {}) }} />
+      <JsonLd daten={{ "@context": "https://schema.org", "@type": "Article", headline: a.titel, description: a.beschreibung, datePublished: STAND, dateModified: STAND, inLanguage: "de-DE", mainEntityOfPage: `${SITE_URL}/ratgeber/${a.slug}`, image: `${SITE_URL}/og.jpg`, author: { "@id": `${SITE_URL}/#carwo` }, publisher: { "@id": `${SITE_URL}/#carwo` }, ...(a.quellen ? { citation: a.quellen.map((q) => q.url) } : {}) }} />
     </>
   );
 }

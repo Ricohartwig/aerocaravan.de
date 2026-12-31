@@ -7,3 +7,7 @@ out
 next-env.d.ts
 .vercel
 intern/
+3d/*.npz
+3d/*.png
+3d/aus/
+3d/__pycache__/

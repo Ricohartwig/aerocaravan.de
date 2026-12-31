@@ -21,8 +21,8 @@ export default function Seite() {
     <>
       <Brot pfad={[{ name: "E-Auto-Check", href: "/e-auto-check" }]} />
       <section className="innen" style={{ paddingBottom: "var(--s5)" }}>
-        <div className="kopf"><h1>Darf mein <span className="fest">E-Auto</span> einen Wohnwagen ziehen?</h1><p>Wähle dein Auto und trag deine Werte ein. Der Check zeigt Anhängelast, passende Wohnwagen, Führerschein und die Reichweite im Vergleich.</p></div>
-        <h2 className="unsichtbar">Rechner</h2><div className="werkzeug"><EAutoCheck /></div>
+        <div className="kopf weit"><h1>Darf mein <span className="fest">E-Auto</span> einen Wohnwagen ziehen?</h1><p>Wähle dein Auto und trag deine Werte ein. Der Check zeigt Anhängelast, passende Wohnwagen, Führerschein und die Reichweite im Vergleich.</p></div>
+        <h2 className="unsichtbar">Rechner</h2><EAutoCheck />
       </section>
       <section className="abschnitt weiss">
         <div className="innen stapel-3">

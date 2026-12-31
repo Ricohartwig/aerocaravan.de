@@ -4,7 +4,6 @@ import { FIRMA, NAV, SITE_URL } from "@/lib/site";
 import { AUTO_SEITEN } from "@/lib/autos";
 import { MODELLE, type Modell } from "@/lib/modelle";
 import { kg, meter, euro } from "@/lib/site";
-import { Flach, X4Fahrt } from "./Zeichnung";
 
 /** Verhindert den Umbruch nach „E-“ in Überschriften */
 export function fest(t: string) {
@@ -42,22 +41,22 @@ export function Faq({ titel, fragen }: { titel: string; fragen: { f: string; a: 
   );
 }
 
-export function ModellBild({ m, offen, titel }: { m: Modell; offen?: boolean; titel?: string }) {
-  const L = m.laenge * 100;
-  return (
-    <svg viewBox="0 -300 660 330" role="img" aria-label={titel ?? `Maßstäbliche Zeichnung ${m.name}, ${meter(m.hoehe)} hoch`}>
-      <path d="M0 0 H660" stroke="#8fa2b5" strokeWidth="4" />
-      <path d="M0-200 H660" stroke="#10233d" strokeWidth="2.5" strokeDasharray="12 9" />
-      <text x="646" y="-210" textAnchor="end" fill="#10233d" style={{ fontFamily: "var(--schrift-schild)", fontWeight: 780, fontSize: 27 }}>2 m</text>
-      {m.reihe === "Beauer" ? <X4Fahrt x={(660 - L) / 2} /> : <Flach x={(660 - L) / 2} aufbau={m.aufbau} laenge={m.laenge} hoehe={m.hoehe} offen={offen} licht={offen} tuer={m.slug !== "mini-freestyle-270"} />}
-    </svg>
-  );
-}
+const zeig = (nr: string, s: string) => ({ src: `/szenen/studio-${nr}-${s}-720.avif`, srcSet: `/szenen/studio-${nr}-${s}-720.avif 720w, /szenen/studio-${nr}-${s}-1440.avif 1440w`, sizes: "(min-width: 60rem) 30rem, 90vw", width: 1440, height: 900, loading: "lazy" as const, decoding: "async" as const });
 
 export function ModellKarte({ m }: { m: Modell }) {
+  const x4 = m.reihe === "Beauer";
   return (
     <article className="modell">
-      <ModellBild m={m} />
+      <div className={`modell-bild${x4 ? " foto" : ""}`}>
+        {x4 ? <Image src="/bilder/x4-ausgefahren.webp" width={1536} height={931} sizes="(min-width: 60rem) 30rem, 90vw" alt="Beauer X4 ausgefahren auf einer Wiese am Wasser" /> : (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img {...zeig(m.kurz, "0")} alt={`${m.name}, ${meter(m.hoehe)} hoch, 3D-Ansicht`} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img {...zeig(m.kurz, "n")} alt="" className="abends" />
+          </>
+        )}
+      </div>
       <h3><Link href={`/wohnwagen/${m.slug}`}>{m.name}</Link></h3>
       <p>{m.claim}</p>
       <dl className="eckdaten zahl">
@@ -70,6 +69,9 @@ export function ModellKarte({ m }: { m: Modell }) {
     </article>
   );
 }
+
+/** Kurzfassung für den Vorführraum im Browser */
+export const fuerBuehne = (m: Modell) => ({ slug: m.slug, name: m.name, kurz: m.kurz, claim: m.claim, hoehe: meter(m.hoehe), stehhoehe: meter(m.innenhoehe ?? 0), laenge: meter(m.laenge), gewicht: kg(m.fahrbereit), schlaf: m.schlaf, preis: euro(m.preis) });
 
 export function Fuss() {
   return (

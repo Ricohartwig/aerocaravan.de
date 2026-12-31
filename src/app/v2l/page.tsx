@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AkkuSimulator } from "@/components/AkkuSimulator";
-import { Brot, Faq } from "@/components/Teile";
+import { SeitenKopf } from "@/components/SeitenKopf";
+import { Faq } from "@/components/Teile";
 import { AUTOS } from "@/lib/autos";
 import { meta, STAND_TEXT } from "@/lib/site";
 
@@ -22,12 +23,12 @@ export default function Seite() {
   const mit = AUTOS.filter((a) => a.v2l === "ja" || a.v2l === "mj27");
   return (
     <>
-      <Brot pfad={[{ name: "V2L", href: "/v2l" }]} />
-      <section className="innen" style={{ paddingBottom: "var(--s5)" }}>
-        <div className="kopf"><h1>V2L im Wohnwagen: laden, ausschalten, weiter campen</h1><p>V2L (Vehicle-to-Load) heißt: Dein E-Auto gibt über einen Adapter 230 Volt ab, meist bis 3,6&nbsp;kW. Damit versorgst du den Wohnwagen direkt oder lädst seinen Lithium-Akku.</p></div>
-      </section>
+      <SeitenKopf bild="platz-c" hoch="platz-hoch-c" alt="Mini Freestyle unter Sternenhimmel, das E-Auto liefert den Strom" pfad={[{ name: "V2L", href: "/v2l" }]}>
+        <h1>V2L im Wohnwagen: laden, ausschalten, weiter campen</h1>
+        <p>V2L (Vehicle-to-Load) heißt: Dein E-Auto gibt über einen Adapter 230 Volt ab, meist bis 3,6&nbsp;kW. Damit versorgst du den Wohnwagen direkt oder lädst seinen Lithium-Akku.</p>
+      </SeitenKopf>
       <section className="abschnitt dunkel" id="stromrechner">
-        <div className="innen kabel"><div className="kopf"><h2>Akku-Simulator</h2><p>Wähle Akku und Technik, lass die Zeit laufen und schalte V2L aus. Dann siehst du, wie lange deine Geräte durchhalten.</p></div><AkkuSimulator /></div>
+        <div className="innen"><div className="kopf weit"><h2>Akku-Simulator</h2><p>Wähle Akku und Technik, lass die Zeit laufen und schalte V2L aus. Dann siehst du, wie lange deine Geräte durchhalten.</p></div><AkkuSimulator /></div>
       </section>
       <section className="abschnitt weiss">
         <div className="innen zwei">

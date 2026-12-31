@@ -1,0 +1,17 @@
+# 3D-Bilder
+
+Alle Fahrzeuge sind eigene, vereinfachte Modelle nach den Maßen aus `src/lib/modelle.ts`. Sie zeigen keine Marke und ersetzen kein Produktfoto.
+
+```bash
+pip install bpy==5.3.1 scikit-image scipy pillow   # Python 3.13
+python3 form.py && python3 maske.py                # Formen und Masken
+mkdir -p aus
+python3 held.py; python3 held.py mobil             # Fahraufnahme
+python3 wind.py; python3 technik.py                # Windkanal, Schnittbild
+python3 camp.py a b c d; python3 camp.py a b c d mobil
+python3 studio.py 320 0,1,2,3,4,5,n                # je Modell: 270 290 320 380 442
+node export.mjs                                    # AVIF/WebP nach public/szenen
+```
+
+`kabel.py` gibt den Kabelverlauf für `src/components/Kabel.tsx` aus. Mit dem Zusatz `test` rechnet jedes Skript eine kleine Vorschau.
+Umgebungslicht in `hdr/`: Poly Haven über @pmndrs/assets, Lizenz CC0.

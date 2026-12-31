@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PaketListe } from "@/components/PaketListe";
-import { Brot, Faq, JsonLd } from "@/components/Teile";
+import { Roentgen } from "@/components/Roentgen";
+import { SeitenKopf } from "@/components/SeitenKopf";
+import { Faq, JsonLd } from "@/components/Teile";
 import { PAKETE } from "@/lib/pakete";
 import { meta, SITE_URL } from "@/lib/site";
 
@@ -20,15 +22,13 @@ const FRAGEN = [
 export default function Seite() {
   return (
     <>
-      <Brot pfad={[{ name: "V2L-Umbau", href: "/umbau" }]} />
-      <section className="innen" style={{ paddingBottom: "var(--s5)" }}>
-        <div className="kopf">
-          <h1>Wohnwagen auf Autostrom umbauen</h1>
-          <p>Dein E-Auto bringt einen großen Akku mit auf den Campingplatz. Wir sorgen dafür, dass dein Wohnwagen ihn sicher nutzt: zum Kochen, Heizen, Kühlen und Laden.</p>
-        </div>
+      <SeitenKopf bild="platz-b" hoch="platz-hoch-b" alt="Mini Freestyle am Abend, über ein gelbes Kabel vom E-Auto mit Strom versorgt" pfad={[{ name: "V2L-Umbau", href: "/umbau" }]}>
+        <h1>Wohnwagen auf Autostrom umbauen</h1>
+        <p>Dein E-Auto bringt einen großen Akku mit auf den Campingplatz. Wir sorgen dafür, dass dein Wohnwagen ihn sicher nutzt: zum Kochen, Heizen, Kühlen und Laden.</p>
         <div className="knoepfe"><Link className="knopf" href="/kontakt?thema=umbau">Umbau anfragen</Link><Link className="knopf knopf-2" href="/v2l#stromrechner">Akku-Simulator öffnen</Link></div>
-      </section>
-      <section className="abschnitt dunkel"><div className="innen kabel"><div className="kopf"><h2>Vier Pakete, die aufeinander aufbauen</h2><p>E-Ready bringt den sicheren Anschluss. E-Autark ergänzt Speicher und Solar. E-Pro ist für Winter und Freistehen. Für den Beauer X4 gibt es ein eigenes Paket.</p></div><PaketListe /></div></section>
+      </SeitenKopf>
+      <section className="abschnitt dunkel"><div className="innen"><div className="kopf weit"><h2>Was wir wo einbauen</h2><p>E-Ready bringt den sicheren Anschluss. E-Autark ergänzt Speicher und Solar. E-Pro ist für Winter und Freistehen. Tippe auf einen Punkt im Wohnwagen.</p></div><Roentgen /></div></section>
+      <section className="abschnitt dunkel" style={{ paddingTop: 0 }}><div className="innen"><div className="kopf"><h2>Alle vier Pakete</h2><p>Für den Beauer X4 gibt es ein eigenes Paket, das seine Technik ab Werk weiter nutzt.</p></div><PaketListe /></div></section>
       <section className="abschnitt weiss">
         <div className="innen stapel-3">
           <h2>Welches Paket passt zu dir?</h2>

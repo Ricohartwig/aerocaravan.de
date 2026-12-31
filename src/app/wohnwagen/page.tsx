@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { Buehne } from "@/components/Buehne";
 import { ModellReihe } from "@/components/ModellReihe";
-import { Brot, fest, ModellKarte } from "@/components/Teile";
-import { MODELLE } from "@/lib/modelle";
+import { Brot, fest, fuerBuehne, ModellKarte } from "@/components/Teile";
+import { FLACH, MODELLE } from "@/lib/modelle";
 import { euro, kg, meta, meter, zahl } from "@/lib/site";
 
 export const metadata = meta({
@@ -14,13 +15,15 @@ export default function Seite() {
   return (
     <>
       <Brot pfad={[{ name: "Wohnwagen", href: "/wohnwagen" }]} />
-      <section className="innen" style={{ paddingBottom: "var(--s5)" }}>
-        <div className="kopf">
+      <section className="innen" style={{ paddingBottom: "var(--s4)" }}>
+        <div className="kopf weit">
           <h1>{fest("Flache Wohnwagen für E-Autos im Vergleich")}</h1>
           <p>Fünf unserer sechs Wohnwagen sind beim Fahren höchstens zwei Meter hoch. Der Beauer X4 ist höher, dafür wächst er am Platz auf 4,60&nbsp;m Breite.</p>
         </div>
         <ModellReihe />
+        <p className="hinweis">Alle fünf mit derselben Kamera aufgenommen und deshalb im gleichen Maßstab. 3D-Ansichten nach Herstellermaßen, Details können abweichen.</p>
       </section>
+      <section className="schau" aria-labelledby="schau"><h2 id="schau" className="unsichtbar">Hubdach öffnen und Licht einschalten</h2><Buehne modelle={FLACH.map(fuerBuehne)} start="mini-freestyle-290" /></section>
       <section className="abschnitt weiss">
         <div className="innen"><div className="kopf"><h2>Die Modelle im Einzelnen</h2></div><div className="modelle">{MODELLE.map((m) => <ModellKarte key={m.slug} m={m} />)}</div></div>
       </section>

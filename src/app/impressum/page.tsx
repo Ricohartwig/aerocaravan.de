@@ -21,7 +21,7 @@ export default function Seite() {
           <h2>Verbraucherstreitbeilegung</h2>
           <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
           <h2>Marken und Bilder</h2>
-          <p>Mini Freestyle, Silver, Sterckeman, Trigano und Beauer sind Marken ihrer Hersteller. Die Namen der E-Autos gehören ihren Herstellern und dienen nur der Zuordnung. Zeichnungen: CarWo. Fotos des Beauer X4: Beauer.</p>
+          <p>Mini Freestyle, Silver, Sterckeman, Trigano und Beauer sind Marken ihrer Hersteller. Die Namen der E-Autos gehören ihren Herstellern und dienen nur der Zuordnung. 3D-Ansichten: CarWo. Fotos des Beauer X4: Beauer.</p>
         </div>
       </section>
     </>

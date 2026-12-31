@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Brot, Faq, JsonLd, ModellBild } from "@/components/Teile";
-import { X4Offen } from "@/components/Zeichnung";
+import { Buehne } from "@/components/Buehne";
+import { Brot, Faq, fuerBuehne, JsonLd } from "@/components/Teile";
 import { AUTOS } from "@/lib/autos";
 import { MODELLE, modell } from "@/lib/modelle";
 import { PAKETE } from "@/lib/pakete";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: P) {
     title: `${m.name} für E-Autos: Daten, Preis`,
     description: `${m.name} ab ${euro(m.preis)}: ${meter(m.hoehe)} hoch, ${kg(m.fahrbereit)} fahrbereit, ${m.schlaf} Schlafplätze. Welche E-Autos ihn ziehen und was er am Autostrom kann.`,
     path: `/wohnwagen/${m.slug}`,
-    bild: m.reihe === "Beauer" ? "/bilder/x4-ausgefahren.webp" : undefined,
+    bild: m.reihe === "Beauer" ? "/bilder/x4-ausgefahren.webp" : `/szenen/og-${m.kurz}.jpg`,
   });
 }
 
@@ -50,25 +50,23 @@ export default async function Seite({ params }: P) {
   return (
     <>
       <Brot pfad={[{ name: "Wohnwagen", href: "/wohnwagen" }, { name: m.name, href: `/wohnwagen/${m.slug}` }]} />
-      <section className="innen" style={{ paddingBottom: "var(--s5)" }}>
-        <div className="zwei mitte">
-          <div className="stapel-3">
-            <h1>{m.name}</h1>
-            <p style={{ fontSize: "1.2em", lineHeight: 1.4 }}>{m.claim}.</p>
+      <section className="modellkopf" aria-label={m.name}>
+        <div className="innen modellkopf-text">
+          <h1>{m.name}</h1>
+          <div className="stapel">
+            <p style={{ fontSize: "1.25em", lineHeight: 1.35 }}>{m.claim}.</p>
             <p className="leise">{m.fuerWen}.</p>
-            <p className="zahl" style={{ fontFamily: "var(--schrift-schild)", fontWeight: 780, fontSize: "2.75rem", lineHeight: 1 }}>ab {euro(m.preis)}</p>
+          </div>
+          <div className="stapel">
+            <p className="grosspreis zahl">ab {euro(m.preis)}</p>
             <div className="knoepfe">
               <Link className="knopf" href={`/kontakt?thema=kauf&modell=${m.slug}&notiz=${encodeURIComponent(`Ich interessiere mich für den ${m.name}. Mein E-Auto: `)}`}>Angebot holen</Link>
               <Link className="knopf knopf-2" href={`/konfigurator?modell=${m.slug}`}>Zusammenstellen</Link>
             </div>
-            <p className="hinweis">Preis inklusive Mehrwertsteuer in Serienausstattung, Modelljahr 2027. {m.alt}.</p>
           </div>
-          {x4 ? (
-            <figure className="bild"><Image src="/bilder/x4-ausgefahren.webp" width={1536} height={931} preload sizes="(min-width: 60rem) 55vw, 100vw" alt="Beauer X4 ausgefahren auf einer Wiese am Wasser" /></figure>
-          ) : (
-            <div className="stapel"><div style={{ background: "var(--dunst)", borderRadius: 4 }}><ModellBild m={m} titel={`${m.name} mit eingeklapptem Hubdach, ${meter(m.hoehe)} hoch`} /></div><div style={{ background: "var(--dunst)", borderRadius: 4 }}><ModellBild m={m} offen titel={`${m.name} mit aufgestelltem Hubdach`} /></div></div>
-          )}
         </div>
+        {x4 ? <Image className="modellkopf-foto" src="/bilder/x4-ausgefahren.webp" width={1536} height={931} preload sizes="100vw" alt="Beauer X4 ausgefahren auf einer Wiese am Wasser" /> : <Buehne modelle={[fuerBuehne(m)]} einzeln />}
+        <div className="innen"><p className="hinweis">Preis inklusive Mehrwertsteuer in Serienausstattung, Modelljahr 2027. {m.alt}.</p></div>
       </section>
 
       <section className="abschnitt weiss">
@@ -78,8 +76,8 @@ export default async function Seite({ params }: P) {
             {m.text.map((t) => <p key={t}>{t}</p>)}
             <p className="achtung"><strong>Gut zu wissen:</strong> {m.ehrlich}</p>
           </div>
-          <div className="stapel-3">
-            {m.staerken.map((s) => <div key={s.titel} className="stapel" style={{ gap: "0.4rem", borderTop: "3px solid var(--tinte)", paddingTop: "0.8rem" }}><h3>{s.titel}</h3><p>{s.text}</p></div>)}
+          <div className="stapel-3 staerken">
+            {m.staerken.map((s) => <div key={s.titel}><h3>{s.titel}</h3><p>{s.text}</p></div>)}
           </div>
         </div>
       </section>
@@ -88,7 +86,7 @@ export default async function Seite({ params }: P) {
         <section className="abschnitt dunst">
           <div className="innen stapel-3">
             <h2>Zwei Module fahren seitlich aus</h2>
-            <svg viewBox="-20 -300 560 310" role="img" aria-label="Beauer X4 ausgefahren, 4,60 Meter breit" style={{ width: "100%", maxWidth: "40rem" }}><path d="M-20 0 H540" stroke="#8fa2b5" strokeWidth="4" /><X4Offen x={30} /></svg>
+            <div className="breiter" role="img" aria-label="Breite beim Fahren 1,95 Meter, ausgefahren 4,60 Meter"><span className="fahrt">1,95&nbsp;m beim Fahren</span><span className="platz">4,60&nbsp;m am Platz</span></div>
             <div className="bildraster">
               <figure className="bild"><Image src="/bilder/x4-innen.webp" width={1536} height={1024} sizes="(min-width: 48rem) 50vw, 100vw" alt="Wohnraum des Beauer X4 mit Sitzbank, Tisch und Küche" /></figure>
               <figure className="bild"><Image src="/bilder/x4-unterwegs.webp" width={1536} height={1024} sizes="(min-width: 48rem) 50vw, 100vw" alt="Beauer X4 im Fahrzustand auf einer Landstraße" /></figure>
@@ -123,7 +121,7 @@ export default async function Seite({ params }: P) {
       </section>
 
       <section className="abschnitt dunkel">
-        <div className="innen kabel">
+        <div className="innen">
           <div className="kopf"><h2>{m.name} am Autostrom</h2><p>{m.strom}. Mit dem passenden Umbau kochst, heizt und kühlst du ohne Gas.</p></div>
           <div className="pakete">
             {pakete.map((p) => (
@@ -139,7 +137,7 @@ export default async function Seite({ params }: P) {
         "@context": "https://schema.org", "@type": "Product", name: m.name, alternateName: m.alt, category: "Wohnwagen",
         description: `${m.claim}. ${m.text[0]}`,
         brand: { "@type": "Brand", name: x4 ? "Beauer" : m.reihe },
-        image: [`${SITE_URL}${x4 ? "/bilder/x4-ausgefahren.webp" : "/og.png"}`],
+        image: [`${SITE_URL}${x4 ? "/bilder/x4-ausgefahren.webp" : `/szenen/og-${m.kurz}.jpg`}`],
         url: `${SITE_URL}/wohnwagen/${m.slug}`,
         weight: { "@type": "QuantitativeValue", value: m.fahrbereit, unitCode: "KGM" },
         height: { "@type": "QuantitativeValue", value: m.hoehe, unitCode: "MTR" },

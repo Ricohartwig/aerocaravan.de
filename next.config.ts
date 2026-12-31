@@ -5,6 +5,7 @@ const config: NextConfig = {
   images: { formats: ["image/avif", "image/webp"], qualities: [75, 82] },
   async headers() {
     return [
+      { source: "/szenen/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] },
       {
         source: "/:path*",
         headers: [

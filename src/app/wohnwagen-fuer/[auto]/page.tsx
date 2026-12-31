@@ -33,9 +33,9 @@ export default async function Seite({ params }: P) {
     <>
       <Brot pfad={[{ name: "Wohnwagen für dein E-Auto", href: "/wohnwagen-fuer" }, { name, href: `/wohnwagen-fuer/${a.slug}` }]} />
       <section className="innen" style={{ paddingBottom: "var(--s5)" }}>
+        <h1 className="mit-luft">Wohnwagen für den {name}</h1>
         <div className="zwei">
           <div className="stapel-3">
-            <h1>Wohnwagen für den {name}</h1>
             {a.seite.intro.map((t) => <p key={t}>{t}</p>)}
             <p className="kurz">{a.seite.tipp}</p>
           </div>
@@ -50,8 +50,8 @@ export default async function Seite({ params }: P) {
           </div>
         </div>
       </section>
-      <section className="abschnitt weiss">
-        <div className="innen"><div className="kopf"><h2>Reichweite und Führerschein mit dem {a.modell}</h2><p>Stell Akku, Verbrauch und Tempo auf deine Werte.</p></div><div className="werkzeug" style={{ borderColor: "var(--linie)" }}><EAutoCheck startAuto={a.slug} startVariante={besteVariante} fest /></div></div>
+      <section className="abschnitt dunst">
+        <div className="innen"><div className="kopf weit"><h2>Reichweite und Führerschein mit dem {a.modell}</h2><p>Stell Akku, Verbrauch und Tempo auf deine Werte.</p></div><EAutoCheck startAuto={a.slug} startVariante={besteVariante} fest /></div>
       </section>
       <section className="abschnitt"><div className="innen"><div className="kopf"><h2>Diese Wohnwagen darf er ziehen</h2><p>Gerechnet mit der stärksten Ausführung, {zahl(max)} kg Anhängelast.</p></div><div className="modelle">{passend.map((m) => <ModellKarte key={m.slug} m={m} />)}</div></div></section>
       <section className="abschnitt weiss">

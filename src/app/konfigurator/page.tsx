@@ -16,7 +16,7 @@ export default async function Seite({ searchParams }: { searchParams: Promise<{ 
     <>
       <Brot pfad={[{ name: "Konfigurator", href: "/konfigurator" }]} />
       <section className="innen" style={{ paddingBottom: "var(--s6)" }}>
-        <div className="kopf"><h1>Stell deinen Wohnwagen zusammen</h1><p>Die Waage rechnet mit: Bei jedem Umbau und jedem Extra siehst du, wie viel Zuladung übrig bleibt.</p></div>
+        <div className="kopf weit"><h1>Stell deinen Wohnwagen zusammen</h1><p>Die Waage rechnet mit: Bei jedem Umbau und jedem Extra siehst du, wie viel Zuladung übrig bleibt.</p></div>
         <Konfigurator key={start ?? "std"} start={start} />
       </section>
     </>

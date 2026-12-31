@@ -21,7 +21,8 @@ npm run build
 | Ratgeber | `src/lib/ratgeber.ts` |
 | Rechenregeln (Reichweite, Führerschein, Gewicht, Akku) | `src/lib/rechnen.ts` |
 | Firmendaten, Adresse der Seite | `src/lib/site.ts` |
-| Zeichnungen im Maßstab 1 m = 100 Einheiten | `src/components/Zeichnung.tsx` |
+| 3D-Bilder: Maße und Größen | `src/lib/szenen.json`, Dateien in `public/szenen` |
+| 3D-Szenen (Blender als Python-Paket) | `3d/`, Ablauf in `3d/README.md` |
 
 ## Umgebungsvariablen
 
