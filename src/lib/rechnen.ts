@@ -16,6 +16,9 @@ const SOLO_ROLL = 24.3 - SOLO_LUFT * 100 ** 2;
 const GESPANN_LUFT = (53.3 - 39.0) / (100 ** 2 - 80 ** 2);
 const GESPANN_ROLL = 39.0 - GESPANN_LUFT * 80 ** 2;
 
+/** Verbrauch des Testautos ohne Wohnwagen */
+export const verbrauchSolo = (tempo: number) => SOLO_ROLL + SOLO_LUFT * tempo ** 2;
+
 export const LUFT = GESPANN_LUFT - SOLO_LUFT;
 export const ROLL = GESPANN_ROLL - SOLO_ROLL;
 
@@ -120,3 +123,15 @@ export function akkuDauer(z: Zustand, soc: number): number {
 /** Höchstes Feld F.2 des Autos, mit dem B bzw. B96 noch reicht */
 export const grenzenF2 = (wohnwagenZgg: number) =>
   wohnwagenZgg <= 750 ? null : { b: 3500 - wohnwagenZgg, b96: 4250 - wohnwagenZgg };
+
+/* ---------- Garagen-Check ---------- */
+
+export type Garage = { hoehe: number; breite: number; laenge: number };
+export type Luft = { oben: number; seite: number; hinten: number; urteil: "passt" | "knapp" | "nein" };
+/** Freiraum in cm: über dem Dach, je Seite, in der Länge. Knapp heißt unter 5 cm oben oder unter 10 cm seitlich oder hinten. */
+export function garagenLuft(g: Garage, w: { hoehe: number; breite: number; laenge: number }): Luft {
+  const cm = (x: number) => Math.round(x * 100);
+  const oben = cm(g.hoehe - w.hoehe), seite = Math.floor(cm(g.breite - w.breite) / 2), hinten = cm(g.laenge - w.laenge);
+  const urteil = oben <= 0 || seite <= 0 || hinten <= 0 ? "nein" : oben < 5 || seite < 10 || hinten < 10 ? "knapp" : "passt";
+  return { oben, seite, hinten, urteil };
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
+import { garagenLuft, verbrauchSolo,
   mehrverbrauch, mehrverbrauchReferenz, REFERENZ, fuehrerschein, passtAnhaengelast,
   energieProTag, spitze, gewicht, etappe,
 } from "../src/lib/rechnen.ts";
@@ -62,4 +62,15 @@ test("Entladen und Wechselrichtergrenze", () => {
 test("Führerscheingrenzen", () => {
   assert.equal(grenzenF2(750), null);
   assert.deepEqual(grenzenF2(1200), { b: 2300, b96: 3050 });
+});
+
+test("Garagen-Check: 2,10 x 2,40 x 5,20 m passt für den Mini Freestyle 290, zu niedrig fällt durch", () => {
+  const w = { hoehe: 1.98, breite: 2.03, laenge: 4.42 };
+  assert.deepEqual(garagenLuft({ hoehe: 2.1, breite: 2.4, laenge: 5.2 }, w), { oben: 12, seite: 18, hinten: 78, urteil: "passt" });
+  assert.equal(garagenLuft({ hoehe: 1.95, breite: 2.4, laenge: 5.2 }, w).urteil, "nein");
+  assert.equal(garagenLuft({ hoehe: 2.0, breite: 2.4, laenge: 5.2 }, w).urteil, "knapp");
+});
+
+test("Testauto ohne Wohnwagen: 24,3 kWh bei Tempo 100", () => {
+  assert.ok(Math.abs(verbrauchSolo(100) - 24.3) < 1e-9);
 });

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
 
 /** Seiten, deren erstes Bild bis unter die Kopfzeile reicht */
-const AUF_BILD = (p: string) => p === "/" || p === "/umbau" || p === "/v2l";
+const AUF_BILD = (p: string) => p === "/" || p === "/umbau" || p === "/v2l" || p === "/werkstatt-dresden";
 
 export function Kopf() {
   const pfad = usePathname();

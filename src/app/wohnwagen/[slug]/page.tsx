@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Buehne } from "@/components/Buehne";
+import { GaragenCheck } from "@/components/GaragenCheck";
 import { Brot, Faq, fuerBuehne, JsonLd } from "@/components/Teile";
 import { AUTOS } from "@/lib/autos";
 import { MODELLE, modell } from "@/lib/modelle";
@@ -114,7 +115,7 @@ export default async function Seite({ params }: P) {
           </div>
           <ul className="linkliste" style={{ gridTemplateColumns: "1fr" }}>
             {proAuto.slice(0, 10).map(({ a, v }) => (
-              <li key={a.slug}><Link href={a.seite ? `/wohnwagen-fuer/${a.slug}` : "/e-auto-check"}>{a.marke} {v.name}<span className="zahl">{kg(v.al)}</span></Link></li>
+              <li key={a.slug}><Link href={`/wohnwagen-fuer/${a.slug}`}>{a.marke} {v.name}<span className="zahl">{kg(v.al)}</span></Link></li>
             ))}
           </ul>
         </div>
@@ -131,6 +132,14 @@ export default async function Seite({ params }: P) {
         </div>
       </section>
 
+      {!x4 && (
+        <section className="abschnitt weiss">
+          <div className="innen">
+            <div className="kopf weit"><h2>Passt der {m.name} in deine Garage?</h2><p>{meter(m.hoehe)} hoch, {meter(m.breite)} breit, {meter(m.laenge)} lang. Stell deine Garagenmaße ein.</p></div>
+            <GaragenCheck modelle={[{ slug: m.slug, name: m.name, kurz: m.kurz, hoehe: m.hoehe, breite: m.breite, laenge: m.laenge }]} einzeln />
+          </div>
+        </section>
+      )}
       <section className="abschnitt"><div className="innen"><Faq titel={`Fragen zum ${m.name}`} fragen={m.faq} /></div></section>
 
       <JsonLd daten={{

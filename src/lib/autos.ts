@@ -252,5 +252,24 @@ export const AUTOS: Auto[] = [
 ];
 
 export const auto = (slug: string) => AUTOS.find((a) => a.slug === slug);
-export const AUTO_SEITEN = AUTOS.filter((a) => a.seite);
+const n = (x: number) => x.toLocaleString("de-DE");
+
+/** Seiteninhalt aus den Daten, wenn es keinen eigenen Text gibt. Schwellen: Gesamtgewichte unserer Modelle. */
+function ausDaten(a: Auto): NonNullable<Auto["seite"]> {
+  const name = `${a.marke} ${a.modell}`, l = [...a.varianten].sort((x, y) => x.al - y.al), min = l[0], max = l[l.length - 1];
+  const spanne = min.al === max.al ? `Der ${name} darf gebremst ${n(max.al)} kg ziehen.` : `Beim ${name} kommt es auf die Ausführung an: Der ${min.name} darf gebremst ${n(min.al)} kg ziehen, der ${max.name} ${n(max.al)} kg.`;
+  const reicht = max.al >= 1350 ? `${min.al === max.al ? "Damit" : `Mit dem ${max.name}`} steht dir unser ganzes Programm offen, vom Mini Freestyle 270 bis zum Beauer X4.`
+    : max.al >= 1300 ? "Damit gehen alle flachen Modelle auch mit Auflastung. Nur für den Beauer X4 mit 1.350 kg reicht es nicht."
+    : max.al >= 1200 ? "Damit ziehst du jeden Mini Freestyle auch mit 1.200 kg Auflastung. Silver 380 und 442 gehen, solange sie beladen unter der Anhängelast bleiben."
+    : "Damit gehen Mini Freestyle 270, 290 und 320. Beim Silver 380 musst du auf das beladene Gewicht achten.";
+  const klein = min.al !== max.al ? (min.al >= 1000 ? ` Auch hinter dem ${min.name} fährt ein Mini Freestyle, wenn er beladen höchstens ${n(min.al)} kg wiegt.` : ` Für den ${min.name} ist der Mini Freestyle 270 die richtige Wahl, weil er mit 594 kg fahrbereit am meisten Zuladung übrig lässt.`) : "";
+  const strom = a.v2l === "ja" ? "Dein Auto kann den Wohnwagen am Ziel mit Strom versorgen. Dafür brauchst du den V2L-Adapter und einen Schutzschalter für ungeerdete Stromquellen."
+    : "Ob dein Auto Strom für den Wohnwagen abgeben kann, hängt von Ausstattung und Modelljahr ab. Ohne V2L versorgst du ihn über Landstrom, Solar und einen eigenen Lithium-Akku.";
+  const tipp = max.al >= 1200 ? `Unser Tipp: Mini Freestyle 290 oder 320 mit 1.200 kg Auflastung. So bleiben über 500 kg Zuladung, und der Wohnwagen ist beim Fahren nur 1,98 m hoch.`
+    : `Unser Tipp: Mini Freestyle 270 oder 290 mit Auflastung und einem Reisegewicht unter ${n(max.al)} kg. Im Konfigurator siehst du sofort, wie viel Gepäck geht.`;
+  return { intro: [`${spanne} ${reicht}${klein}`, strom], tipp, frage: { f: `Darf der ${name} einen Wohnwagen ziehen?`, a: `Ja, je nach Ausführung bis ${n(max.al)} kg gebremst. ${reicht}` } };
+}
+
+export const AUTO_SEITEN = AUTOS.filter((a) => Math.max(...a.varianten.map((v) => v.al)) > 0).map((a) => ({ ...a, seite: a.seite ?? ausDaten(a) }));
+export const autoSeite = (slug: string) => AUTO_SEITEN.find((a) => a.slug === slug);
 export const V2L_KURZ: Record<V2L, string> = { ja: "Ja", mj27: "Neuere Modelle", nein: "Nein", pruefen: "Bitte prüfen" };

@@ -5,7 +5,7 @@ const sharp = createRequire(import.meta.url)("sharp");
 const Q = new URL("./aus/", import.meta.url).pathname, Z = new URL("../public/szenen/", import.meta.url).pathname;
 fs.mkdirSync(Z, { recursive: true });
 const plan = [];
-for (const [f, n, b, q] of [["held", "held", [1200, 1800, 2400], 72], ["held_m", "held-hoch", [600, 1000], 70], ...["a", "b", "c", "d"].flatMap((s) => [[`camp_${s}`, `platz-${s}`, [1200, 2080], 70], [`camp_m_${s}`, `platz-hoch-${s}`, [600, 960], 70]]), ["technik", "technik", [900, 1800], 70], ["w_auto", "wind-auto", [1470], 72], ["w_flach", "wind-flach", [1440], 72], ["w_hoch", "wind-hoch", [1680], 72]]) plan.push([f, n, b, q]);
+for (const [f, n, b, q] of [["held", "held", [1200, 1800, 2400], 72], ["held_m", "held-hoch", [600, 1000], 70], ...["a", "b", "c", "d"].flatMap((s) => [[`camp_${s}`, `platz-${s}`, [1200, 2080], 70], [`camp_m_${s}`, `platz-hoch-${s}`, [600, 960], 70]]), ["technik", "technik", [900, 1800], 70], ["w_auto", "wind-auto", [1470], 72], ["w_flach", "wind-flach", [1440], 72], ["w_hoch", "wind-hoch", [1680], 72], ["technik_leer", "technik-leer", [900, 1800], 70], ["front_320", "front-320", [624], 72], ["front_442", "front-442", [624], 72], ...[["270", 3.95], ["290", 4.42], ["320", 4.59], ["380", 5.31], ["442", 5.91]].map(([n, l]) => [`seite_${n}`, `seite-${n}`, [Math.round((l + 0.3) * 240)], 72])]) plan.push([f, n, b, q]);
 for (const nr of ["270", "290", "320", "380", "442"]) for (const s of ["0", "1", "2", "3", "4", "5", "n"]) plan.push([`st_${nr}_${s}`, `studio-${nr}-${s}`, [720, 1440], 68]);
 const mf = new URL("../src/lib/szenen.json", import.meta.url).pathname;
 const maße = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf)) : {};

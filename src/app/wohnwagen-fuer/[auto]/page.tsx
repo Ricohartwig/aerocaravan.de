@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EAutoCheck } from "@/components/EAutoCheck";
 import { Brot, Faq, ModellKarte } from "@/components/Teile";
-import { auto, AUTO_SEITEN, V2L_KURZ } from "@/lib/autos";
+import { AUTO_SEITEN, autoSeite, V2L_KURZ } from "@/lib/autos";
 import { MODELLE } from "@/lib/modelle";
 import { passtAnhaengelast } from "@/lib/rechnen";
 import { meta, zahl } from "@/lib/site";
@@ -11,15 +11,15 @@ type P = { params: Promise<{ auto: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => AUTO_SEITEN.map((a) => ({ auto: a.slug }));
 export async function generateMetadata({ params }: P) {
-  const a = auto((await params).auto);
-  if (!a?.seite) return {};
+  const a = autoSeite((await params).auto);
+  if (!a) return {};
   const max = Math.max(...a.varianten.map((v) => v.al));
   return meta({ title: `Wohnwagen für ${a.marke} ${a.modell}`, description: `${a.marke} ${a.modell} mit Wohnwagen: bis ${zahl(max)} kg Anhängelast, V2L, Reichweite und Führerschein. Diese flachen Wohnwagen passen.`, path: `/wohnwagen-fuer/${a.slug}` });
 }
 
 export default async function Seite({ params }: P) {
-  const a = auto((await params).auto);
-  if (!a?.seite) notFound();
+  const a = autoSeite((await params).auto);
+  if (!a) notFound();
   const name = `${a.marke} ${a.modell}`;
   const max = Math.max(...a.varianten.map((v) => v.al));
   const besteVariante = a.varianten.findIndex((v) => v.al === max);

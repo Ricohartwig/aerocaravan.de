@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FIRMA, NAV, SITE_URL } from "@/lib/site";
 import { AUTO_SEITEN } from "@/lib/autos";
 import { MODELLE, type Modell } from "@/lib/modelle";
+import { LEISTUNGEN } from "@/lib/werkstatt";
 import { kg, meter, euro } from "@/lib/site";
 
 /** Verhindert den Umbruch nach „E-“ in Überschriften */
@@ -88,11 +89,12 @@ export function Fuss() {
             <p>Mo bis Fr 9 bis 18 Uhr<br />Sa 9 bis 13 Uhr<br />Termine nach Vereinbarung</p>
           </div>
           <nav aria-label="Wohnwagen"><h2>Wohnwagen</h2><ul>{MODELLE.map((m) => <li key={m.slug}><Link href={`/wohnwagen/${m.slug}`}>{m.name}</Link></li>)}</ul></nav>
-          <nav aria-label="E-Autos"><h2>Wohnwagen für dein E-Auto</h2><ul>{AUTO_SEITEN.slice(0, 8).map((a) => <li key={a.slug}><Link href={`/wohnwagen-fuer/${a.slug}`}>{a.marke} {a.modell}</Link></li>)}<li><Link href="/wohnwagen-fuer">Alle E-Autos</Link></li></ul></nav>
-          <nav aria-label="Mehr"><h2>Planen und wissen</h2><ul>{[...NAV, { href: "/v2l", label: "V2L und Akku-Simulator" }, { href: "/kontakt", label: "Kontakt" }].map((x) => <li key={x.href}><Link href={x.href}>{x.label}</Link></li>)}</ul></nav>
+          <nav aria-label="E-Autos"><h2>Wohnwagen für dein E-Auto</h2><ul>{AUTO_SEITEN.slice(0, 7).map((a) => <li key={a.slug}><Link href={`/wohnwagen-fuer/${a.slug}`}>{a.marke} {a.modell}</Link></li>)}<li><Link href="/wohnwagen-fuer">Alle E-Autos</Link></li></ul></nav>
+          <nav aria-label="Umbau"><h2>Umbau und Werkstatt</h2><ul>{LEISTUNGEN.map((l) => <li key={l.slug}><Link href={`/umbau/${l.slug}`}>{l.name}</Link></li>)}<li><Link href="/werkstatt-dresden">Werkstatt Dresden</Link></li></ul></nav>
+          <nav aria-label="Mehr"><h2>Planen und wissen</h2><ul>{[...NAV, { href: "/v2l", label: "V2L und Akku-Simulator" }, { href: "/wohnwagen-vergleich", label: "Modellvergleich" }, { href: "/garagen-check", label: "Garagen-Check" }, { href: "/e-auto-anhaengelast", label: "Anhängelast-Tabelle" }, { href: "/kontakt", label: "Kontakt" }].map((x) => <li key={x.href}><Link href={x.href}>{x.label}</Link></li>)}</ul></nav>
         </div>
         <div className="ende">
-          <span>© 2026 CarWo Dresden</span>
+          <span>© 2027 CarWo Dresden</span>
           <Link href="/impressum">Impressum</Link>
           <Link href="/datenschutz">Datenschutz</Link>
           <span>CarWo verkauft die hier gezeigten Wohnwagen.</span>

@@ -23,7 +23,7 @@ export default function Seite() {
         <ModellReihe />
         <p className="hinweis">Alle fünf mit derselben Kamera aufgenommen und deshalb im gleichen Maßstab. 3D-Ansichten nach Herstellermaßen, Details können abweichen.</p>
       </section>
-      <section className="schau" aria-labelledby="schau"><h2 id="schau" className="unsichtbar">Hubdach öffnen und Licht einschalten</h2><Buehne modelle={FLACH.map(fuerBuehne)} start="mini-freestyle-290" /></section>
+      <section className="schau" aria-labelledby="schau"><h2 id="schau" className="unsichtbar">Hubdach öffnen und Licht einschalten</h2><Buehne modelle={FLACH.map(fuerBuehne)} start="mini-freestyle-290" /><div className="innen"><p className="nach-schau"><Link className="textlink" href="/wohnwagen-vergleich">Zwei Modelle direkt vergleichen</Link><Link className="textlink" href="/garagen-check">Passt er in meine Garage?</Link></p></div></section>
       <section className="abschnitt weiss">
         <div className="innen"><div className="kopf"><h2>Die Modelle im Einzelnen</h2></div><div className="modelle">{MODELLE.map((m) => <ModellKarte key={m.slug} m={m} />)}</div></div>
       </section>

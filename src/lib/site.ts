@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aerocaravan.de").replace(/\/$/, "");
 export const INDEXIERBAR = process.env.NEXT_PUBLIC_INDEXIERBAR === "true";
 export const SITE_NAME = "AeroCaravan";
-export const STAND = "2026-12-31";
-export const STAND_TEXT = "31. Dezember 2026";
+export const STAND = "2027-01-01";
+export const STAND_TEXT = "1. Januar 2027";
 
 export const FIRMA = {
   name: "CarWo Dresden",

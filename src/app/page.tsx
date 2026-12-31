@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AkkuSimulator } from "@/components/AkkuSimulator";
+import { AkkuRennen } from "@/components/AkkuRennen";
 import { AnfrageForm } from "@/components/AnfrageForm";
 import { EAutoCheck } from "@/components/EAutoCheck";
 import { Buehne } from "@/components/Buehne";
+import { GaragenCheck } from "@/components/GaragenCheck";
 import { Held } from "@/components/Held";
 import { NachtSzene } from "@/components/NachtSzene";
 import { Roentgen } from "@/components/Roentgen";
@@ -49,11 +51,22 @@ export default function Start() {
         <div className="innen"><p className="hinweis">Messwerte: <a href="https://www.promobil.de/tipps/grosser-wohnwagen-mehr-reichweite-beim-verbrauchstest-warum-aerodynamik-leichtbau-schlaegt/" rel="noopener">CARAVANING und promobil, März 2026</a>. Den Wert für den Mini Freestyle haben wir daraus berechnet, ein eigener Fahrtest steht noch aus. Die Luft ist schematisch gezeichnet. <Link href="/ratgeber/reichweite-mit-wohnwagen">Zum Rechenweg</Link></p></div>
       </section>
 
+      <section className="dunkel" aria-labelledby="rennen">
+        <div className="innen">
+          <div className="kopf weit">
+            <h2 id="rennen">Gleiches Auto, gleicher Akku: Wer muss zuerst laden?</h2>
+            <p>Beide Gespanne starten mit 77&nbsp;kWh und fahren von 100 auf 10&nbsp;%. Nur der Wohnwagen ist verschieden hoch. Wähle ein Tempo und schau, wer weiterkommt.</p>
+          </div>
+        </div>
+        <AkkuRennen />
+        <div className="innen"><p className="hinweis" style={{ paddingBottom: "var(--s5)" }}>Berechnet aus denselben Messwerten, kein Fahrtest. Der Mini Freestyle fährt in der Animation bis zur Mitte seiner Spanne. <Link href="/e-auto-check">Mit deinem Auto rechnen</Link></p></div>
+      </section>
+
       <section className="abschnitt" id="e-auto-check" aria-labelledby="check">
         <div className="innen">
           <div className="kopf weit">
             <h2 id="check">Passt mein <span className="fest">E-Auto?</span></h2>
-            <p>Wähle dein Modell. Du siehst sofort, was es ziehen darf, wie weit du kommst und welchen Führerschein du brauchst.</p>
+            <p>Wähle dein Modell. Du siehst sofort, was es ziehen darf, wie weit du kommst und welchen Führerschein du brauchst. <Link href="/e-auto-anhaengelast">Alle Anhängelasten in einer Tabelle</Link></p>
           </div>
           <EAutoCheck />
         </div>
@@ -67,7 +80,17 @@ export default function Start() {
           </div>
         </div>
         <Buehne modelle={FLACH.map(fuerBuehne)} start="mini-freestyle-320" />
-        <div className="innen"><p className="nach-schau"><Link className="textlink" href="/wohnwagen">Alle Modelle im Vergleich</Link><Link className="textlink" href="/konfigurator">Zuladung mit deinem Gepäck rechnen</Link></p></div>
+        <div className="innen"><p className="nach-schau"><Link className="textlink" href="/wohnwagen-vergleich">Zwei Modelle direkt vergleichen</Link><Link className="textlink" href="/konfigurator">Zuladung mit deinem Gepäck rechnen</Link></p></div>
+      </section>
+
+      <section className="abschnitt" aria-labelledby="garage">
+        <div className="innen">
+          <div className="kopf weit">
+            <h2 id="garage">Zu Hause parkt er in der Garage</h2>
+            <p>Mit eingefahrenem Dach sind die Flachen höchstens zwei Meter hoch. Stell deine Garagenmaße ein und lass den Wohnwagen einparken.</p>
+          </div>
+          <GaragenCheck modelle={FLACH.map(({ slug, name, kurz, hoehe, breite, laenge }) => ({ slug, name, kurz, hoehe, breite, laenge }))} start="mini-freestyle-290" />
+        </div>
       </section>
 
       <section className="x4" aria-labelledby="x4">

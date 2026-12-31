@@ -28,4 +28,9 @@ for n,p in (('a',[(6.6,-1.7,.02),(4.95,-1.9,.02),(4.2,-1.95,.02),(3.62,-1.6,.02)
 welt_hdr('studio.exr',.12,1.2); flaeche('oben',(2.2,-1.5,6),(2.2,0,1),8,380,'#dfeaff',gy=4); flaeche('kl',(-6,-6,3),(1,0,1),5,260,'#8fb6ff'); flaeche('kr',(10,-5,4),(3,0,1),5,220,'#cfe0ff'); flaeche('h',(2,9,4),(2,0,1),8,320,'#6f9bff',gy=2)
 kamera((7.6,-11.6,3.7),(2.45,-.05,1.0),66)
 punkte('technik',1800,1125,akku=(1.55,-.55,.80),wechselrichter=(1.02,-.72,.89),heizung=(3.55,.35,.79),kuehlschrank=(2.55,.40,.85),induktion=(2.02,.64,1.37),solar=(1.76,-.3,H+.08),anschluss=(3.50,-1.06,.70),deichsel=(4.6,0,.45))
+if 'leer' in sys.argv:
+    s.cycles.samples=60
+    for o in bpy.data.objects:
+        if o.name.split('.')[0] in ('akku','pol','wr','heiz','lam','koch','ring','sol','sg','sgq','dose','ka','kb','kc','kd','ke','kf'): o.hide_render=True
+    rendern('technik_leer.png'); raise SystemExit
 rendern('technik'+('_t' if test else '')+'.png')

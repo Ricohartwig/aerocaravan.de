@@ -4,6 +4,7 @@ import { Roentgen } from "@/components/Roentgen";
 import { SeitenKopf } from "@/components/SeitenKopf";
 import { Faq, JsonLd } from "@/components/Teile";
 import { PAKETE } from "@/lib/pakete";
+import { LEISTUNGEN } from "@/lib/werkstatt";
 import { meta, SITE_URL } from "@/lib/site";
 
 export const metadata = meta({
@@ -47,7 +48,14 @@ export default function Seite() {
           </table></div>
         </div>
       </section>
-      <section className="abschnitt"><div className="innen"><Faq titel="Fragen zum Umbau" fragen={FRAGEN} /></div></section>
+      <section className="abschnitt">
+        <div className="innen">
+          <div className="kopf weit"><h2>Oder nur einen Teil davon</h2><p>Du brauchst kein ganzes Paket? Frag uns nach dem einzelnen Umbau. Wir prüfen, ob er zu deinem Wohnwagen und deiner Bordelektrik passt.</p></div>
+          <ul className="linkliste gross">{LEISTUNGEN.map((l) => <li key={l.slug}><Link href={`/umbau/${l.slug}`}>{l.name}</Link></li>)}</ul>
+          <p style={{ marginTop: "1.5rem" }}><Link className="textlink" href="/werkstatt-dresden">So findest du unsere Werkstatt in Dresden</Link></p>
+        </div>
+      </section>
+      <section className="abschnitt weiss"><div className="innen"><Faq titel="Fragen zum Umbau" fragen={FRAGEN} /></div></section>
       <JsonLd daten={{ "@context": "https://schema.org", "@type": "Service", name: "V2L- und Gasfrei-Umbau für Wohnwagen", serviceType: "Umbau von Wohnwagen", provider: { "@id": `${SITE_URL}/#carwo` }, areaServed: { "@type": "Country", name: "Deutschland" }, url: `${SITE_URL}/umbau`, hasOfferCatalog: { "@type": "OfferCatalog", name: "Umbaupakete", itemListElement: PAKETE.map((p) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.name, description: p.ziel, url: `${SITE_URL}/umbau/${p.slug}` } })) } }} />
     </>
   );

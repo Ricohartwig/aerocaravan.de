@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Daumenleiste } from "@/components/Daumenleiste";
 import { Kopf } from "@/components/Kopf";
 import { Fuss, JsonLd } from "@/components/Teile";
 import { FIRMA, INDEXIERBAR, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -55,6 +56,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <Kopf />
         <main id="inhalt">{children}</main>
         <Fuss />
+        <Daumenleiste />
         <JsonLd daten={firma} />
       </body>
     </html>

@@ -298,6 +298,10 @@ button, a, input, select, label { touch-action: manipulation; }
 .roentgen { display: grid; gap: var(--s3); }
 .roentgen-bild { position: relative; margin-inline: calc(-1 * var(--rand)); background: radial-gradient(50% 45% at 48% 52%, #24498a, transparent 75%); }
 .roentgen-bild img { width: 100%; height: auto; }
+.roentgen-bild .teil { position: absolute; inset: 0; opacity: 0; transform: translateY(-9%); transition: opacity 0.45s, transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1); pointer-events: none; }
+.roentgen-bild .teil-solar { transform: translateY(-16%); }
+.roentgen-bild .teil-anschluss { transform: translateX(9%); }
+.roentgen-bild .teil.drin { opacity: 1; transform: none; }
 .punkt { position: absolute; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; }
 .punkt::before { content: ""; position: absolute; inset: 0.85rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.3rem rgb(255 255 255 / 0.28); transition: inset 0.2s, background-color 0.2s; }
 .punkt:hover::before { inset: 0.7rem; }
@@ -531,3 +535,81 @@ legend { padding: 0; font-family: var(--schrift-schild); font-weight: 740; font-
 @media (min-width: 60rem) { .thema { grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: start; } .thema > picture { position: sticky; top: 6rem; } .thema h2 { font-size: 4rem; } }
 .konfig-bild { margin: 0; }
 .konfig-bild .nachts { background: linear-gradient(#0a1730, #16305c 60%, #0a1730); }
+
+/* Akku-Rennen */
+.rennen { padding-bottom: var(--s5); }
+.spuren { display: grid; gap: 3px; margin-bottom: var(--s3); }
+.spur { position: relative; overflow: hidden; background: #262b3d; }
+.spur-bild svg { width: 100%; height: auto; }
+.spur-kopf { position: absolute; z-index: 2; inset: 0 auto auto 0; padding: 0.9rem var(--rand) 0; display: grid; gap: 0.15rem; min-width: min(24rem, 100%); }
+.spur-kopf h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2.1rem); }
+.spur-km { font-size: 1.1rem; font-weight: 600; }
+.spur-km b { font-family: var(--schrift-schild); font-weight: 860; font-size: clamp(3.25rem, 2rem + 4.5vw, 6.5rem); line-height: 0.85; }
+.spur .akku { width: clamp(9rem, 22vw, 16rem); margin-top: 0.4rem; }
+.spur .akku i { transition: none; }
+.spur .akku i[data-leer="ja"] { background: #ff6a3c; }
+@media (max-width: 47.99rem) { .spur-bild svg { width: 176vw; max-width: none; margin-left: -55vw; } .spur-kopf { position: static; background: #16305c; padding-block: 0.7rem 0.4rem; grid-template-columns: auto 1fr; align-items: end; column-gap: 1.25rem; } .spur-kopf h3 { grid-column: 1 / -1; } .spur .akku { width: 100%; margin: 0 0 0.3rem; } }
+.rennen .wahl { align-items: center; }
+.rennen .wahl .still { border: 0; background: none; color: inherit; padding-inline: 0.5rem; }
+.strecke { display: grid; gap: 0.5rem; margin-block: var(--s3) 1rem; }
+.strecke > div { position: relative; height: 1.4rem; background: rgb(255 255 255 / 0.1); overflow: hidden; }
+.strecke i, .strecke u { position: absolute; inset: 0 auto 0 0; }
+.strecke i { width: calc(min(var(--km), var(--ziel)) / var(--skala) * 100%); background: #7e97b8; }
+.strecke .eigen i { background: var(--gelb); }
+.strecke .eigen u { left: calc(var(--ziel) / var(--skala) * 100%); width: calc(max(0, min(var(--km), var(--bis)) - var(--ziel)) / var(--skala) * 100%); background: repeating-linear-gradient(115deg, var(--gelb) 0 5px, #a87a14 5px 10px); transition: width 0.4s; }
+.rennen-ergebnis { max-width: 46rem; font-size: 1.1em; min-height: 3.2em; }
+.rennen-ergebnis strong { color: var(--gelb); }
+
+/* Garagen-Check */
+.garage { border-radius: 6px; overflow: hidden; background: linear-gradient(#0c1a35, #14294d 60%, #0c1a35); }
+.garage-bild { display: grid; }
+.garage-bild svg { width: 100%; height: auto; max-height: 30rem; }
+.garage-front { border-top: 3px solid var(--nacht); }
+@media (max-width: 59.99rem) { .garage-bild svg.garage-front { max-height: 13rem; } }
+.einfahrt { transition: transform 1.6s cubic-bezier(0.3, 0, 0.15, 1); }
+.garage-fuss { display: grid; gap: var(--s4); padding: clamp(1.25rem, 4vw, 3rem); }
+.garage-ein, .garage-aus { display: grid; gap: var(--s3); align-content: start; }
+.garage-ein .knopf { justify-self: start; }
+.garage-urteil { font-family: var(--schrift-schild); font-weight: 820; font-size: clamp(2rem, 1.5rem + 2.2vw, 3.5rem); line-height: 0.95; }
+.garage-urteil.passt { color: #7fe0a8; } .garage-urteil.knapp { color: #ffd36b; } .garage-urteil.nein { color: #ff9a78; }
+.garage-aus dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem 1.5rem; }
+.garage-aus dl > div { border-top: 1px solid #4a6488; padding-top: 0.5rem; }
+.garage-aus dt { font-size: 0.9375rem; color: #b6c6d8; }
+.garage-aus dd { margin: 0; font-family: var(--schrift-schild); font-weight: 820; font-size: 2.1rem; line-height: 1.05; }
+.garage-aus .knapp dd { color: #ffd36b; } .garage-aus .nein dd { color: #ff9a78; }
+.garage .hinweis { color: #b6c6d8; }
+@media (min-width: 60rem) { .garage-bild { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); align-items: end; } .garage-front { border-top: 0; border-left: 3px solid var(--nacht); } .garage-fuss { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+@media (max-width: 47.99rem) { .garage { margin-inline: calc(-1 * var(--rand)); border-radius: 0; } }
+
+/* Anhängelast-Tabelle */
+.last { display: grid; gap: var(--s2); }
+.last-filter { display: grid; gap: var(--s2) var(--s4); align-items: end; }
+@media (min-width: 60rem) { .last-filter { grid-template-columns: 14rem 1fr auto; } }
+.last-tabelle { min-width: 46rem; }
+.last-tabelle th, .last-tabelle td { vertical-align: middle; }
+.last-balken { position: relative; display: block; min-width: 11rem; font-weight: 700; padding-block: 0.15rem; }
+.last-balken::before { content: ""; position: absolute; inset: auto 0 -0.2rem 0; height: 5px; width: var(--w); background: var(--gelb); }
+.linkliste.gross a { font-family: var(--schrift-schild); font-weight: 780; font-size: clamp(1.7rem, 1.3rem + 1.3vw, 2.5rem); line-height: 1.05; }
+.haken { display: flex; gap: 0.6rem; align-items: center; min-height: 3rem; font-weight: 600; cursor: pointer; }
+.daumen { display: none; }
+@media (max-width: 47.99rem) {
+  .daumen { position: fixed; z-index: 35; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 0.6rem var(--rand) calc(0.6rem + env(safe-area-inset-bottom)); background: var(--nacht); color: #fff; transform: translateY(110%); visibility: hidden; transition: transform 0.3s, visibility 0.3s; }
+  .daumen.da { transform: none; visibility: visible; }
+  .daumen .knopf { min-height: 2.9rem; padding-block: 0.4rem; }
+}
+
+/* Vergleich */
+.vergleich { display: grid; gap: var(--s4); }
+.vergleich-buehne { display: grid; gap: 3px; border-radius: 6px; overflow: hidden; }
+.vergleich-spur { background: linear-gradient(#0c1a35, #1d3f74 86%); }
+.vergleich-spur .wahl { padding: 1rem 1.25rem 0; }
+.vergleich-spur svg { width: 100%; height: auto; }
+.vergleich-spur .mass { font-family: var(--schrift-schild); font-weight: 800; font-size: 26px; paint-order: stroke; stroke: #1b2740; stroke-width: 10px; }
+.hereinrollen { animation: hereinrollen 0.9s cubic-bezier(0.2, 0, 0.1, 1) both; }
+@keyframes hereinrollen { from { transform: translateX(-560px); } }
+.vergleich-tabelle { table-layout: fixed; min-width: 0; }
+.vergleich-tabelle thead th { font-family: var(--schrift-schild); font-weight: 820; font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.4rem); line-height: 1; vertical-align: bottom; }
+.vergleich-tabelle th:first-child { width: 28%; }
+.vergleich-tabelle .vorn { font-weight: 750; box-shadow: inset 0 -4px var(--gelb); }
+@media (min-width: 60rem) { .vergleich-buehne { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 47.99rem) { .vergleich-buehne { margin-inline: calc(-1 * var(--rand)); border-radius: 0; } .vergleich-tabelle { font-size: 0.9375rem; overflow-wrap: anywhere; hyphens: auto; } .vergleich-tabelle td, .vergleich-tabelle th { padding-right: 0.6rem; } }

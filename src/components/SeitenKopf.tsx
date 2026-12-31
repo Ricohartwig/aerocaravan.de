@@ -7,7 +7,7 @@ export function SeitenKopf({ bild, hoch, alt, pfad, children }: { bild: string; 
   return (
     <section className="seitenkopf dunkel">
       <Szene name={bild} hoch={hoch} alt={alt} eilig />
-      <Kabel />
+      {bild.startsWith("platz") && <Kabel />}
       <div className="krume"><Brot pfad={pfad} /></div>
       <div className="innen"><div className="seitenkopf-text">{children}</div></div>
     </section>
