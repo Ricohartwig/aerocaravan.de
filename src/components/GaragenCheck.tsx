@@ -1,5 +1,6 @@
 "use client";
 
+import { datei } from "@/lib/bildnamen";
 import Link from "next/link";
 import { useState } from "react";
 import { garagenLuft } from "@/lib/rechnen";
@@ -51,7 +52,7 @@ export function GaragenCheck({ modelle, start, einzeln }: { modelle: GaragenMode
           <rect x={G / 2 - 45} y={-HO} width="90" height="7" rx="3" fill="#fff0d2" />
           <g className="einfahrt" style={{ transform: `translateX(${x}px)` }}>
             <ellipse cx={m.laenge * 44} cy="4" rx={m.laenge * 46} ry="7" fill="#070b14" opacity=".6" />
-            <image href={`/szenen/seite-${m.kurz}-${Math.round((m.laenge + 0.3) * 240)}.avif`} x="-15" y="-218" width={bb} height="220" />
+            <image href={`/szenen/${datei(`seite-${m.kurz}`)}-${Math.round((m.laenge + 0.3) * 240)}.avif`} x="-15" y="-218" width={bb} height="220" />
           </g>
           <path d={`M-22 0 V${-HO - 26} H${G + 16} V${-HO} H0 V0Z`} fill="#c9d2dc" />
           <path d={`M${G - 4} ${-HO - 1} H${G - Math.min(G - 40, HO)}`} stroke="#e9eef4" strokeWidth="7" strokeDasharray="38 5" />
@@ -61,7 +62,7 @@ export function GaragenCheck({ modelle, start, einzeln }: { modelle: GaragenMode
         <svg className="garage-front" viewBox={`${-s / 2 - rand} -330 ${s + 2 * rand} 392`} role="img" aria-label={`Blick von vorn auf das ${m2(breite)} Meter breite Tor`}>
           <rect x={-s / 2 - rand} y="0" width={s + 2 * rand} height="62" fill="#1b2740" />
           <rect x={-s / 2} y={-HO} width={s} height={HO} fill="url(#g-raum)" /><rect x={-s / 2} y={-HO} width={s} height={HO} fill="url(#g-licht)" />
-          <image href={`/szenen/front-${front}-624.avif`} x="-120" y="-218" width="240" height="220" />
+          <image href={`/szenen/${datei(`front-${front}`)}-624.avif`} x="-120" y="-218" width="240" height="220" />
           <path fillRule="evenodd" d={`M${-s / 2 - 40} 0 V${-HO - 44} H${s / 2 + 40} V0 H${s / 2} V${-HO} H${-s / 2} V0Z`} fill="#c9d2dc" />
         </svg>
       </div>

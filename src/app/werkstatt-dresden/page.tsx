@@ -9,6 +9,7 @@ export const metadata = meta({
   title: "Wohnwagen-Werkstatt Dresden: V2L-Umbau",
   description: "Wohnwagen umbauen lassen in Dresden: Lithium-Akku, Solar, V2L, Elektroheizung und Rangierhilfe bei CarWo, Am Galgenberg 46.",
   path: "/werkstatt-dresden",
+  bild: "technik",
 });
 
 const KARTE = "https://www.google.com/maps/search/?api=1&query=Am%20Galgenberg%2046%2C%2001257%20Dresden";

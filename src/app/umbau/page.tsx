@@ -11,6 +11,7 @@ export const metadata = meta({
   title: "V2L-Umbau für Wohnwagen: gasfrei am E-Auto",
   description: "Wohnwagen auf Autostrom umbauen: Induktion, Lithium-Akku, Solar und sicherer V2L-Anschluss. Vier Pakete aus der CarWo-Werkstatt in Dresden.",
   path: "/umbau",
+  bild: "technik",
 });
 
 const FRAGEN = [

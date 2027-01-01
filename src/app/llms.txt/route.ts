@@ -14,7 +14,7 @@ export function GET() {
     "## Ratgeber", ...ARTIKEL.map((a) => `- [${a.titel}](${SITE_URL}/ratgeber/${a.slug}): ${a.kurzantwort}`), "",
     "## Umbau und Werkstatt in Dresden", ...LEISTUNGEN.map((l) => `- [${l.name}](${SITE_URL}/umbau/${l.slug}): ${l.beschreibung}`), `- [Werkstatt Dresden](${SITE_URL}/werkstatt-dresden)`, "",
     "## Tabellen und Prüfungen", `- [Anhängelast von E-Autos als Tabelle](${SITE_URL}/e-auto-anhaengelast)`, `- [Garagen-Check](${SITE_URL}/garagen-check): prüft Höhe, Breite und Länge`, `- [E-Auto-Check](${SITE_URL}/e-auto-check): Anhängelast, Reichweite, Führerschein`, "",
-    "## Wohnwagen für bestimmte E-Autos", ...AUTO_SEITEN.map((a) => `- [${a.marke} ${a.modell}](${SITE_URL}/wohnwagen-fuer/${a.slug})`), "",
+    "## Wohnwagen für bestimmte E-Autos", ...AUTO_SEITEN.filter((a) => a.index).map((a) => `- [${a.marke} ${a.modell}](${SITE_URL}/wohnwagen-fuer/${a.slug})`), "",
   ].join("\n").replace(/\u00a0/g, " ");
   return new Response(t, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

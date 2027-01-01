@@ -8,6 +8,7 @@ export const metadata = meta({
   title: "Mini Freestyle 270, 290 oder 320?",
   description: "Mini Freestyle 270, 290, 320, Silver 380 und 442 im direkten Vergleich: Maße, Gewicht, Zuladung, Betten, Bad und Preis im gleichen Maßstab.",
   path: "/wohnwagen-vergleich",
+  bild: "studio-320-0",
 });
 
 const FRAGEN = [

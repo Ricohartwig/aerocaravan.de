@@ -2,8 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { garagenLuft, verbrauchSolo,
   mehrverbrauch, mehrverbrauchReferenz, REFERENZ, fuehrerschein, passtAnhaengelast,
-  energieProTag, spitze, gewicht, etappe,
-} from "../src/lib/rechnen.ts";
+  energieProTag, spitze, gewicht, etappe, ladung } from "../src/lib/rechnen.ts";
 
 test("Modell trifft die Messwerte aus Boxberg", () => {
   const solo = (v: number) => 24.3 + ((32.1 - 24.3) / 6900) * (v ** 2 - 10000);
@@ -73,4 +72,11 @@ test("Garagen-Check: 2,10 x 2,40 x 5,20 m passt für den Mini Freestyle 290, zu 
 
 test("Testauto ohne Wohnwagen: 24,3 kWh bei Tempo 100", () => {
   assert.ok(Math.abs(verbrauchSolo(100) - 24.3) < 1e-9);
+});
+
+test("Zuladung hängt an Anhängelast und Auflastung", () => {
+  const w = { fahrbereit: 692, zggMax: 1200 };
+  assert.equal(ladung(1800, w), 508);
+  assert.equal(ladung(1000, w), 308);
+  assert.ok(ladung(500, w) < 0);
 });

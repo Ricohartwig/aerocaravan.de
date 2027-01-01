@@ -1,10 +1,11 @@
+import { datei } from "@/lib/bildnamen";
 import szenen from "@/lib/szenen.json";
 
 type Name = keyof typeof szenen;
 const daten = szenen as Record<string, { b: number; h: number; w: number[] }>;
 
 export const masse = (n: string) => daten[n] ?? { b: 1440, h: 900, w: [1440] };
-const satz = (n: string) => masse(n).w.map((w) => `/szenen/${n}-${w}.avif ${w}w`).join(", ");
+const satz = (n: string) => masse(n).w.map((w) => `/szenen/${datei(n)}-${w}.avif ${w}w`).join(", ");
 
 /** Gerendertes Bild in AVIF mit WebP-Ausweichbild, auf dem Handy auf Wunsch im Hochformat */
 export function Szene({ name, hoch, alt, sizes = "100vw", eilig, className, style }: {
@@ -14,10 +15,10 @@ export function Szene({ name, hoch, alt, sizes = "100vw", eilig, className, styl
   return (
     <picture className={className} style={style}>
       {hoch && <source media="(max-width: 47.99rem)" type="image/avif" srcSet={satz(hoch)} sizes={sizes} width={masse(hoch).b} height={masse(hoch).h} />}
-      {hoch && <source media="(max-width: 47.99rem)" srcSet={`/szenen/${hoch}.webp`} width={masse(hoch).b} height={masse(hoch).h} />}
+      {hoch && <source media="(max-width: 47.99rem)" srcSet={`/szenen/${datei(hoch)}.webp`} width={masse(hoch).b} height={masse(hoch).h} />}
       <source type="image/avif" srcSet={satz(name)} sizes={sizes} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/szenen/${name}.webp`} width={m.b} height={m.h} alt={alt} loading={eilig ? "eager" : "lazy"} fetchPriority={eilig ? "high" : undefined} decoding={eilig ? "sync" : "async"} />
+      <img src={`/szenen/${datei(name)}.webp`} width={m.b} height={m.h} alt={alt} loading={eilig ? "eager" : "lazy"} fetchPriority={eilig ? "high" : undefined} decoding={eilig ? "sync" : "async"} />
     </picture>
   );
 }

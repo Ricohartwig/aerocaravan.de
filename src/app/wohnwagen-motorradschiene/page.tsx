@@ -7,7 +7,7 @@ import { euro, FIRMA, kg, meta, meter, SITE_URL } from "@/lib/site";
 
 const TITEL = "Wohnwagen mit Motorradschiene: bis 250 kg";
 const TEXT = "Motorrad bis 250 kg oder Fahrräder im Mini Freestyle transportieren: Schiene ab Werkstatt Dresden, mit Gewichtsrechner und Tipps zum Verzurren.";
-export const metadata = { ...meta({ title: TITEL, description: TEXT, path: "/wohnwagen-motorradschiene" }), title: { absolute: `${TITEL} | CarWo` } };
+export const metadata = { ...meta({ title: TITEL, description: TEXT, path: "/wohnwagen-motorradschiene", bild: "motorrad-schiene" }), title: { absolute: `${TITEL} | CarWo` } };
 
 const FRAGEN = [
   { f: "Welche Motorräder passen in den Mini Freestyle?", a: "Motorräder bis 250 kg. Neben dem Gewicht zählen Länge, Lenkerbreite und Höhe. Schick uns Modell und Maße, dann prüfen wir vor dem Kauf, ob dein Motorrad durch die Hecktür und unter das geschlossene Dach passt." },

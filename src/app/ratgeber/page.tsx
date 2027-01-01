@@ -16,7 +16,7 @@ export default function Seite() {
     <>
       <Brot pfad={[{ name: "Ratgeber", href: "/ratgeber" }]} />
       <section className="innen" style={{ paddingBottom: "var(--s6)" }}>
-        <div className="kopf weit"><h1>Ratgeber für <span className="fest">E-Auto</span> und Wohnwagen</h1><p>Kurze Antworten zuerst, danach die Details mit Quellen. Geschrieben von CarWo, wir verkaufen Wohnwagen und bauen sie um.</p></div>
+        <div className="kopf weit"><h1>Ratgeber für <span className="fest">E-Auto</span> und Wohnwagen</h1><p>Kurze Antworten zuerst, danach die Details mit Quellen. Geschrieben von <Link href="/ueber-uns">CarWo</Link>, wir verkaufen Wohnwagen und bauen sie um. Begriffe schlägst du im <Link href="/lexikon">Lexikon</Link> nach.</p></div>
         {THEMEN.map(({ thema, bild }, i) => (
           <section key={thema} className="thema">
             <Szene name={bild} eilig={i === 0} alt="" sizes="(min-width: 60rem) 45vw, 100vw" className={bild.startsWith("studio") ? "frei" : undefined} />

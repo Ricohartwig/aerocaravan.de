@@ -1,5 +1,6 @@
 "use client";
 
+import { datei } from "@/lib/bildnamen";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { etappe, mehrverbrauch, mehrverbrauchReferenz, verbrauchSolo } from "@/lib/rechnen";
 
@@ -93,8 +94,8 @@ export function AkkuRennen() {
             </g>
             <ellipse cx={hoch ? 260 : 320} cy="5" rx={hoch ? 230 : 195} ry="8" fill="#0b1020" opacity=".55" /><ellipse cx={AUTO_X + 235} cy="5" rx="245" ry="8" fill="#0b1020" opacity=".55" />
             <path d="M1052 -72 L1300 -40 V26 L1052 -54Z" fill={`url(#l-${art})`} />
-            <image href={`/szenen/wind-${hoch ? "hoch-1680" : "flach-1440"}.avif`} x={(hoch ? 41 : 122) - 14} y={hoch ? -273 : -208} width={hoch ? 560 : 480} height={hoch ? 275 : 210} />
-            <image href="/szenen/wind-auto-1470.avif" x={AUTO_X - 14} y="-178" width="490" height="180" />
+            <image href={`/szenen/${hoch ? `${datei("wind-hoch")}-1680` : `${datei("wind-flach")}-1440`}.avif`} x={(hoch ? 41 : 122) - 14} y={hoch ? -273 : -208} width={hoch ? 560 : 480} height={hoch ? 275 : 210} />
+            <image href={`/szenen/${datei("wind-auto")}-1470.avif`} x={AUTO_X - 14} y="-178" width="490" height="180" />
           </svg>
         </div>
       </div>

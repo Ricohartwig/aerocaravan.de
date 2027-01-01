@@ -48,7 +48,7 @@ export default function Start() {
             <p>Ein Tesla Model Y brauchte im Test 24,3&nbsp;kWh auf 100&nbsp;km. Mit einem leichten, 2,59&nbsp;m hohen Wohnwagen waren es 53,3&nbsp;kWh, beides bei Tempo 100. Ein 600&nbsp;kg schwererer Wohnwagen mit günstigerer Form kam auf 50,0&nbsp;kWh. Auf ebener Strecke zählen Form und Fläche im Wind also mehr als das Gewicht.</p>
           </div>
         </div>
-        <WindSzene />
+        <Suspense><WindSzene /></Suspense>
         <div className="innen"><p className="hinweis">Messwerte: <a href="https://www.promobil.de/tipps/grosser-wohnwagen-mehr-reichweite-beim-verbrauchstest-warum-aerodynamik-leichtbau-schlaegt/" rel="noopener">CARAVANING und promobil, März 2026</a>. Den Wert für den Mini Freestyle haben wir daraus berechnet, ein eigener Fahrtest steht noch aus. Die Luft ist schematisch gezeichnet. <Link href="/ratgeber/reichweite-mit-wohnwagen">Zum Rechenweg</Link></p></div>
       </section>
 
@@ -59,7 +59,7 @@ export default function Start() {
             <p>Beide Gespanne starten mit 77&nbsp;kWh und fahren von 100 auf 10&nbsp;%. Nur der Wohnwagen ist verschieden hoch. Wähle ein Tempo und schau, wer weiterkommt.</p>
           </div>
         </div>
-        <AkkuRennen />
+        <Suspense><AkkuRennen /></Suspense>
         <div className="innen"><p className="hinweis" style={{ paddingBottom: "var(--s5)" }}>Berechnet aus denselben Messwerten, kein Fahrtest. Der Mini Freestyle fährt in der Animation bis zur Mitte seiner Spanne. <Link href="/e-auto-check">Mit deinem Auto rechnen</Link></p></div>
       </section>
 
@@ -69,7 +69,7 @@ export default function Start() {
             <h2 id="check">Passt mein <span className="fest">E-Auto?</span></h2>
             <p>Wähle dein Modell. Du siehst sofort, was es ziehen darf, wie weit du kommst und welchen Führerschein du brauchst. <Link href="/e-auto-anhaengelast">Alle Anhängelasten in einer Tabelle</Link></p>
           </div>
-          <EAutoCheck />
+          <Suspense><EAutoCheck /></Suspense>
         </div>
       </section>
 
@@ -80,7 +80,7 @@ export default function Start() {
             <p>Unterwegs liegt das Dach unten, auf dem Platz klappst du es hoch. Innen hast du dann 1,87&nbsp;m Stehhöhe, im Silver 1,95&nbsp;m.</p>
           </div>
         </div>
-        <Buehne modelle={FLACH.map(fuerBuehne)} start="mini-freestyle-320" />
+        <Suspense><Buehne modelle={FLACH.map(fuerBuehne)} start="mini-freestyle-320" /></Suspense>
         <div className="innen"><p className="nach-schau"><Link className="textlink" href="/wohnwagen-vergleich">Zwei Modelle direkt vergleichen</Link><Link className="textlink" href="/konfigurator">Zuladung mit deinem Gepäck rechnen</Link></p></div>
       </section>
 
@@ -90,7 +90,7 @@ export default function Start() {
             <h2 id="garage">Zu Hause parkt er in der Garage</h2>
             <p>Mit eingefahrenem Dach sind die Flachen höchstens zwei Meter hoch. Stell deine Garagenmaße ein und lass den Wohnwagen einparken.</p>
           </div>
-          <GaragenCheck modelle={FLACH.map(({ slug, name, kurz, hoehe, breite, laenge }) => ({ slug, name, kurz, hoehe, breite, laenge }))} start="mini-freestyle-290" />
+          <Suspense><GaragenCheck modelle={FLACH.map(({ slug, name, kurz, hoehe, breite, laenge }) => ({ slug, name, kurz, hoehe, breite, laenge }))} start="mini-freestyle-290" /></Suspense>
         </div>
       </section>
 
@@ -120,7 +120,7 @@ export default function Start() {
             <p>Viele E-Autos geben über V2L bis zu 3,6&nbsp;kW ab. Scroll durch einen Abend und schau zu, wie wenig das deinen Akku kostet. Das ist ein Rechenbeispiel mit einem 77-kWh-Akku.</p>
           </div>
         </div>
-        <NachtSzene />
+        <Suspense><NachtSzene /></Suspense>
       </section>
 
       <section className="abschnitt dunkel" id="akku-simulator" aria-labelledby="sim">
@@ -129,7 +129,7 @@ export default function Start() {
             <h2 id="sim">Akku laden, V2L ausschalten, weiter campen</h2>
             <p>V2L muss nicht die ganze Nacht laufen. Lade den Lithium-Akku im Wohnwagen aus deinem Auto, schalte V2L aus und probier, wie lange deine Geräte durchhalten.</p>
           </div>
-          <AkkuSimulator />
+          <Suspense><AkkuSimulator /></Suspense>
         </div>
       </section>
 
@@ -139,7 +139,7 @@ export default function Start() {
             <h2 id="umbau">Wir bauen deinen Wohnwagen auf Autostrom um</h2>
             <p>Drei Pakete, die aufeinander aufbauen, eingebaut in unserer Werkstatt in Dresden. Auch für Wohnwagen, die du schon hast. Für den Beauer X4 gibt es <Link href="/umbau/ev-signature">ein eigenes Paket</Link>.</p>
           </div>
-          <Roentgen />
+          <Suspense><Roentgen /></Suspense>
         </div>
       </section>
 

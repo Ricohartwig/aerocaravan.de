@@ -1,5 +1,6 @@
 "use client";
 
+import { datei } from "@/lib/bildnamen";
 import { useEffect, useRef, useState } from "react";
 import { mehrverbrauch, mehrverbrauchReferenz } from "@/lib/rechnen";
 
@@ -115,7 +116,7 @@ export function WindSzene() {
   const ref = mehrverbrauchReferenz(90);
   const oben = hoch ? 259 : 198, front = hoch ? HOCH_X + 424 : FLACH_X + 352;
   const bild = (n: string, w: number, x: number, b: number, h: number, an = true) => (
-    <image href={`/szenen/${n}-${w}.avif`} x={x - 14} y={-(h - 2)} width={b} height={h} style={{ opacity: an ? 1 : 0, transition: "opacity .45s" }} />
+    <image href={`/szenen/${datei(n)}-${w}.avif`} x={x - 14} y={-(h - 2)} width={b} height={h} style={{ opacity: an ? 1 : 0, transition: "opacity .45s" }} />
   );
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { datei } from "@/lib/bildnamen";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PAKETE } from "@/lib/pakete";
@@ -61,7 +62,7 @@ export function Roentgen({ start = "e-autark", startOrt = "akku", fest }: { star
         <Szene name="technik-leer" alt="Durchsichtiger Wohnwagen: Akku und Wechselrichter unter dem Bett, Kochfeld, Kühlschrank, Heizung, Solarmodule auf dem Dach und ein gelbes V2L-Kabel" sizes="(min-width: 75rem) 60rem, 100vw" eilig={fest} />
         {orte.map((o, i) => TEILE[o] && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={`t-${o}`} className={`teil teil-${o}${drin[o] && gebaut ? " drin" : ""}`} src="/szenen/technik-1800.avif" srcSet="/szenen/technik-900.avif 900w, /szenen/technik-1800.avif 1800w" sizes="(min-width: 75rem) 60rem, 100vw" width={1800} height={1125} alt="" loading="lazy" decoding="async" style={{ clipPath: TEILE[o], transitionDelay: `${i * 110}ms` }} />
+          <img key={`t-${o}`} className={`teil teil-${o}${drin[o] && gebaut ? " drin" : ""}`} src={`/szenen/${datei("technik")}-1800.avif`} srcSet={`/szenen/${datei("technik")}-900.avif 900w, /szenen/${datei("technik")}-1800.avif 1800w`} sizes="(min-width: 75rem) 60rem, 100vw" width={1800} height={1125} alt="" loading="lazy" decoding="async" style={{ clipPath: TEILE[o], transitionDelay: `${i * 110}ms` }} />
         ))}
         {orte.map((o) => drin[o] && (
           <button key={o} type="button" className="punkt" aria-pressed={o === aktiv} aria-label={ORTE[o].name} onClick={() => setOrt(o)} style={{ left: `${ORTE[o].x / 18}%`, top: `${ORTE[o].y / 11.25}%` }}><span>{ORTE[o].name}</span></button>

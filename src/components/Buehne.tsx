@@ -1,12 +1,13 @@
 "use client";
 
+import { datei } from "@/lib/bildnamen";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type BuehnenModell = { slug: string; name: string; kurz: string; claim: string; hoehe: string; stehhoehe: string; laenge: string; gewicht: string; schlaf: number; preis: string };
 
 const BILDER = ["0", "1", "2", "3", "4", "5"];
-const quelle = (nr: string, s: string) => ({ src: `/szenen/studio-${nr}-${s}-1440.avif`, srcSet: `/szenen/studio-${nr}-${s}-720.avif 720w, /szenen/studio-${nr}-${s}-1440.avif 1440w`, sizes: "(min-width: 75rem) 72rem, 110vw" });
+const quelle = (nr: string, s: string) => ({ src: `/szenen/${datei(`studio-${nr}-${s}`)}-1440.avif`, srcSet: `/szenen/${datei(`studio-${nr}-${s}`)}-720.avif 720w, /szenen/${datei(`studio-${nr}-${s}`)}-1440.avif 1440w`, sizes: "(min-width: 75rem) 72rem, 110vw" });
 
 /** Vorführraum: Modell wählen, Hubdach öffnen, Nacht machen */
 export function Buehne({ modelle, start, einzeln, eilig = einzeln }: { modelle: BuehnenModell[]; start?: string; einzeln?: boolean; eilig?: boolean }) {

@@ -634,3 +634,17 @@ legend { padding: 0; font-family: var(--schrift-schild); font-weight: 740; font-
 .schiene > picture img { display: block; width: 100%; height: clamp(17rem, 35.5vw, 46rem); object-fit: cover; object-position: 78% 100%; }
 .schiene > .innen { display: grid; gap: var(--s3) var(--s5); padding-top: var(--s4); }
 @media (min-width: 60rem) { .schiene > .innen { grid-template-columns: 7fr 5fr; align-items: end; } }
+
+/* Offene Fragen, Lexikon, Textlinks */
+.faq-offen { display: grid; gap: var(--s3); }
+.faq-offen > div { border-top: 1px solid var(--linie); padding-top: 1rem; }
+.faq-offen h3 { font-family: inherit; font-weight: 700; font-size: 1.15em; line-height: 1.35; letter-spacing: 0; text-wrap: pretty; }
+.faq-offen p { max-width: 42rem; color: var(--tinte-2); margin-top: 0.35rem; }
+.lexikon-sprung { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: var(--s4); }
+.lexikon-sprung a { padding: 0.55rem 0.9rem; border: 1px solid var(--linie); border-radius: 4px; background: #fff; text-decoration: none; font-weight: 600; font-size: 0.9375rem; }
+.lexikon-sprung a:hover { border-color: currentColor; }
+.lexikon > div { display: grid; gap: 0.4rem 3rem; padding-block: 1.25rem; border-top: 1px solid var(--linie); scroll-margin-top: 6rem; }
+.lexikon dt { font-family: var(--schrift-schild); font-weight: 800; font-size: 1.8rem; line-height: 1.05; }
+.lexikon dd { margin: 0; display: grid; gap: 0.5rem; max-width: 46rem; }
+.lexikon > div:target dt { text-decoration: underline; text-decoration-color: var(--gelb); text-decoration-thickness: 4px; text-underline-offset: 0.15em; }
+@media (min-width: 60rem) { .lexikon > div { grid-template-columns: 5fr 7fr; } }

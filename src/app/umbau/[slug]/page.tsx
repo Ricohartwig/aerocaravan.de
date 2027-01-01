@@ -13,8 +13,8 @@ export const dynamicParams = false;
 export const generateStaticParams = () => [...PAKETE, ...LEISTUNGEN].map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: P) {
   const { slug } = await params, l = leistung(slug), p = paket(slug);
-  if (l) return meta({ title: l.metaTitel, description: l.beschreibung, path: `/umbau/${l.slug}` });
-  return p ? meta({ title: `${p.name}: ${p.titel}`, description: `${p.ziel} Das steckt im Umbaupaket ${p.name}: ${p.teile.slice(0, 3).map((t) => t.name).join(", ")} und mehr.`.slice(0, 158), path: `/umbau/${p.slug}` }) : {};
+  if (l) return meta({ title: l.metaTitel, description: l.beschreibung, path: `/umbau/${l.slug}`, bild: "technik" });
+  return p ? meta({ title: `${p.name}: ${p.titel}`, description: `${p.ziel} Das steckt im Umbaupaket ${p.name}: ${p.teile.slice(0, 3).map((t) => t.name).join(", ")} und mehr.`.slice(0, 158), path: `/umbau/${p.slug}`, bild: "technik" }) : {};
 }
 
 export default async function Seite({ params }: P) {

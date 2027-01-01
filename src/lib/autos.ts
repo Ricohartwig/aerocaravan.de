@@ -270,6 +270,18 @@ function ausDaten(a: Auto): NonNullable<Auto["seite"]> {
   return { intro: [`${spanne} ${reicht}${klein}`, strom], tipp, frage: { f: `Darf der ${name} einen Wohnwagen ziehen?`, a: `Ja, je nach Ausführung bis ${n(max.al)} kg gebremst. ${reicht}` } };
 }
 
-export const AUTO_SEITEN = AUTOS.filter((a) => Math.max(...a.varianten.map((v) => v.al)) > 0).map((a) => ({ ...a, seite: a.seite ?? ausDaten(a) }));
+export const hoechstlast = (a: Auto) => Math.max(...a.varianten.map((v) => v.al));
+export const AUTO_SEITEN = AUTOS.filter((a) => hoechstlast(a) > 0).map((a) => ({
+  ...a, seite: a.seite ?? ausDaten(a),
+  /** Nur Seiten mit eigenem Text kommen in den Google-Index. Die übrigen ähneln sich zu stark und bleiben für Besucher erreichbar. */
+  index: a.seite !== undefined,
+}));
+/** Platz in unserer Tabelle und die E-Autos mit der ähnlichsten Anhängelast */
+export function umfeld(slug: string) {
+  const ich = AUTO_SEITEN.find((a) => a.slug === slug);
+  if (!ich) return { platz: 0, von: 0, aehnlich: [] as typeof AUTO_SEITEN };
+  const last = hoechstlast(ich), andere = AUTO_SEITEN.filter((a) => a.slug !== slug);
+  return { platz: 1 + andere.filter((a) => hoechstlast(a) > last).length, von: AUTO_SEITEN.length, aehnlich: [...andere].sort((a, b) => Math.abs(hoechstlast(a) - last) - Math.abs(hoechstlast(b) - last)).slice(0, 6) };
+}
 export const autoSeite = (slug: string) => AUTO_SEITEN.find((a) => a.slug === slug);
 export const V2L_KURZ: Record<V2L, string> = { ja: "Ja", mj27: "Neuere Modelle", nein: "Nein", pruefen: "Bitte prüfen" };

@@ -18,3 +18,5 @@ node export.mjs                                    # AVIF/WebP nach public/szene
 Umgebungslicht in `hdr/`: Poly Haven über @pmndrs/assets, Lizenz CC0.
 
 `motorrad.py` baut Motorrad, E-Bikes und den gläsernen Mini Freestyle mit Schiene (Seite /wohnwagen-motorradschiene).
+
+Dateinamen im Netz kommen aus `src/lib/bildnamen.ts`. `export.mjs` schreibt noch kurze Namen, danach über `datei()` umbenennen. `vorschau.mjs` erzeugt die Titelbilder in `public/vorschau`.

@@ -21,6 +21,8 @@ export type Artikel = {
   faq: { f: string; a: string }[];
   quellen?: { name: string; url: string }[];
   weiter: string[];
+  /** Datum der letzten inhaltlichen Änderung, sonst gilt STAND. Nur ändern, wenn sich wirklich etwas geändert hat. */
+  stand?: string;
 };
 
 const Q = {

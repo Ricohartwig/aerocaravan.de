@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Buehne } from "@/components/Buehne";
 import { Brot, Faq, fest, fuerBuehne, JsonLd } from "@/components/Teile";
 import { KAUF, kauf, kaufModelle } from "@/lib/kauf";
+import { modell } from "@/lib/modelle";
 import { artikel } from "@/lib/ratgeber";
 import { euro, FIRMA, kg, meta, meter, SITE_URL } from "@/lib/site";
 
@@ -11,7 +12,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => KAUF.map((k) => ({ slug: k.slug }));
 export async function generateMetadata({ params }: P) {
   const k = kauf((await params).slug);
-  return k ? { ...meta({ title: k.metaTitel, description: k.beschreibung, path: `/wohnwagen-kaufen/${k.slug}` }), title: { absolute: k.metaTitel } } : {};
+  return k ? { ...meta({ title: k.metaTitel, description: k.beschreibung, path: `/wohnwagen-kaufen/${k.slug}`, bild: `studio-${modell(k.start)?.kurz}-0` }), title: { absolute: k.metaTitel } } : {};
 }
 
 export default async function Seite({ params }: P) {

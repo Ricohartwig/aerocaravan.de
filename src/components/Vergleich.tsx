@@ -1,5 +1,6 @@
 "use client";
 
+import { datei } from "@/lib/bildnamen";
 import Link from "next/link";
 import { useState } from "react";
 import type { Modell } from "@/lib/modelle";
@@ -38,7 +39,7 @@ export function Vergleich({ modelle }: { modelle: Modell[] }) {
               <rect x="-400" y="0" width="1600" height="60" fill="#1b2740" />
               <path d="M-400 -200 H1200" stroke="var(--gelb)" strokeWidth="2" strokeDasharray="10 8" />
               <ellipse cx={m.laenge * 44} cy="4" rx={m.laenge * 46} ry="6" fill="#050a14" opacity=".7" />
-              <image key={m.slug} className="hereinrollen" href={`/szenen/seite-${m.kurz}-${Math.round((m.laenge + 0.3) * 240)}.avif`} x="-15" y="-218" width={(m.laenge + 0.3) * 100} height="220" />
+              <image key={m.slug} className="hereinrollen" href={`/szenen/${datei(`seite-${m.kurz}`)}-${Math.round((m.laenge + 0.3) * 240)}.avif`} x="-15" y="-218" width={(m.laenge + 0.3) * 100} height="220" />
               <g stroke="#fff" strokeWidth="2.5"><path d={`M0 24 H${m.laenge * 100} M0 16 v16 M${m.laenge * 100} 16 v16`} /></g>
               <text x={m.laenge * 50} y="18" textAnchor="middle" fill="#fff" className="mass">{z(m.laenge, 2)} m</text>
             </svg>

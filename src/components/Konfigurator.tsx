@@ -1,5 +1,6 @@
 "use client";
 
+import { datei } from "@/lib/bildnamen";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { MODELLE } from "@/lib/modelle";
@@ -94,7 +95,7 @@ export function Konfigurator({ start = "mini-freestyle-320" }: { start?: string 
 
       <aside className="werkzeug klebt stapel-3" aria-label="Deine Zusammenstellung">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="modell-bild konfig-bild"><img key={m.slug} src={x4 ? "/bilder/x4-ausgefahren.webp" : `/szenen/studio-${m.kurz}-${p ? "n" : "0"}-720.avif`} className={p && !x4 ? "nachts" : undefined} width={720} height={450} alt="" /></div>
+        <div className="modell-bild konfig-bild"><img key={m.slug} src={x4 ? "/bilder/x4-ausgefahren.webp" : `/szenen/${datei(`studio-${m.kurz}-${p ? "n" : "0"}`)}-720.avif`} className={p && !x4 ? "nachts" : undefined} width={720} height={450} alt="" /></div>
         <h2 style={{ fontSize: "2.75rem" }}>{m.name}</h2>
         <div className="stapel zahl" style={{ gap: "0.5rem" }}>
           <div className="regler-zeile"><span>Reisegewicht</span><strong>{n(g.gesamt)} von {n(zgg)} kg</strong></div>

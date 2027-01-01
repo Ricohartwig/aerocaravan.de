@@ -9,6 +9,7 @@ export const metadata = meta({
   title: "V2L im Wohnwagen: Akku laden und simulieren",
   description: "So lädst du den Lithium-Akku im Wohnwagen mit V2L aus dem E-Auto. Simulator für Ladezeit, Geräte und Laufzeit nach dem Ausschalten.",
   path: "/v2l",
+  bild: "platz-b",
 });
 
 const FRAGEN = [

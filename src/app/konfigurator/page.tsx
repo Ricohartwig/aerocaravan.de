@@ -7,6 +7,7 @@ export const metadata = meta({
   title: "Wohnwagen-Konfigurator mit Gewichtsanzeige",
   description: "Modell, Auflastung, V2L-Umbau und Extras wählen und live sehen, wie viel Zuladung bleibt. Für Mini Freestyle, Silver und Beauer X4.",
   path: "/konfigurator",
+  bild: "studio-320-0",
 });
 
 export default async function Seite({ searchParams }: { searchParams: Promise<{ modell?: string | string[] }> }) {

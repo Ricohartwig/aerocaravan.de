@@ -10,6 +10,7 @@ export const metadata = meta({
   title: "Flache Wohnwagen für E-Autos im Vergleich",
   description: "Mini Freestyle 270, 290, 320, Silver 380, 442 und Beauer X4: Höhe, Gewicht, Zuladung, Schlafplätze und Preis im direkten Vergleich.",
   path: "/wohnwagen",
+  bild: "studio-290-0",
 });
 
 export default function Seite() {

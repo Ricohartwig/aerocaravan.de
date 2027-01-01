@@ -6,6 +6,7 @@ import { GaragenCheck } from "@/components/GaragenCheck";
 import { Brot, Faq, fuerBuehne, JsonLd } from "@/components/Teile";
 import { Schiene } from "@/components/Schiene";
 import { LADE_MODELLE } from "@/lib/laden";
+import { artikelbilder } from "@/lib/vorschau";
 import { kaufFuer } from "@/lib/kauf";
 import { artikel } from "@/lib/ratgeber";
 import { AUTOS } from "@/lib/autos";
@@ -18,14 +19,21 @@ type P = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => MODELLE.map((m) => ({ slug: m.slug }));
 
+/** Titel mit dem Namen, unter dem gesucht wird, und dem Merkmal, das den Wohnwagen ausmacht */
+const TITEL: Record<string, string> = {
+  "mini-freestyle-270": "Trigano Mini Freestyle 270 kaufen: nur 594 kg", "mini-freestyle-290": "Trigano Mini Freestyle 290 kaufen: klein mit WC", "mini-freestyle-320": "Trigano Mini Freestyle 320 kaufen: Einzelbetten",
+  "silver-380": "Trigano Silver 380 kaufen: Hubdach, Bett, Bad", "silver-442": "Trigano Silver 442 kaufen: feste Einzelbetten", "beauer-x4": "Beauer X4 kaufen: ausfahrbarer Wohnwagen",
+};
+const hersteller = (m: { reihe: string }) => (m.reihe === "Beauer" ? "" : "Trigano ");
+
 export async function generateMetadata({ params }: P) {
   const m = modell((await params).slug);
   if (!m) return {};
   return meta({
-    title: `${m.name} für E-Autos: Daten, Preis`,
-    description: `${m.name} ab ${euro(m.preis)}: ${meter(m.hoehe)} hoch, ${kg(m.fahrbereit)} fahrbereit, ${m.schlaf} Schlafplätze. Welche E-Autos ihn ziehen und was er am Autostrom kann.`,
+    title: TITEL[m.slug] ?? m.name,
+    description: `${hersteller(m)}${m.name} ab ${euro(m.preis)}: ${meter(m.hoehe)} hoch, ${kg(m.fahrbereit)} fahrbereit, ${m.schlaf} Schlafplätze. Maße, Zuladung, passende E-Autos und Umbau bei CarWo in Dresden.`,
     path: `/wohnwagen/${m.slug}`,
-    bild: m.reihe === "Beauer" ? "/bilder/x4-ausgefahren.webp" : `/szenen/og-${m.kurz}.jpg`,
+    bild: m.reihe === "Beauer" ? "/bilder/x4-ausgefahren.webp" : `studio-${m.kurz}-0`,
   });
 }
 
@@ -157,10 +165,12 @@ export default async function Seite({ params }: P) {
       )}
 
       <JsonLd daten={{
-        "@context": "https://schema.org", "@type": "Product", name: m.name, alternateName: m.alt, category: "Wohnwagen",
+        "@context": "https://schema.org", "@type": "Product", name: m.name, alternateName: [`${hersteller(m)}${m.name}`, m.alt].filter((x, i, l) => l.indexOf(x) === i), category: "Wohnwagen",
         description: `${m.claim}. ${m.text[0]}`,
         brand: { "@type": "Brand", name: x4 ? "Beauer" : m.reihe },
-        image: [`${SITE_URL}${x4 ? "/bilder/x4-ausgefahren.webp" : `/szenen/og-${m.kurz}.jpg`}`],
+        manufacturer: { "@type": "Organization", name: x4 ? "Beauer" : "Trigano" },
+        sku: m.slug,
+        image: (x4 ? ["/bilder/x4-ausgefahren.webp", "/bilder/x4-innen.webp", "/bilder/x4-unterwegs.webp"] : artikelbilder(`studio-${m.kurz}-0`)).map((b) => `${SITE_URL}${b}`),
         url: `${SITE_URL}/wohnwagen/${m.slug}`,
         weight: { "@type": "QuantitativeValue", value: m.fahrbereit, unitCode: "KGM" },
         height: { "@type": "QuantitativeValue", value: m.hoehe, unitCode: "MTR" },

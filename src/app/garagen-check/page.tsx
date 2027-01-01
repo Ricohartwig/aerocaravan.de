@@ -8,6 +8,7 @@ export const metadata = meta({
   title: "Wohnwagen für die Garage: Passt er?",
   description: "Gib Höhe, Breite und Länge deiner Garage ein und sieh sofort, welcher flache Wohnwagen hineinpasst. Fünf Modelle ab 1,98 m Höhe.",
   path: "/garagen-check",
+  bild: "studio-290-0",
 });
 
 const FRAGEN = [

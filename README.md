@@ -36,3 +36,19 @@ Solange `NEXT_PUBLIC_INDEXIERBAR` nicht `true` ist, sperrt die Seite Suchmaschin
 - Verbrauch: CARAVANING und promobil, Boxberg, März 2026. Werte für unsere Wohnwagen sind daraus berechnet.
 - Anhängelasten: ADAC Autokatalog, Oktober 2026, über ecampinglotse.de; Škoda über GoingElectric; Kia EV5 über electrive
 - Ladeströme und Wechselrichter: Datenblätter von Victron Energy
+
+## SEO-Schalter bei Vercel
+
+| Variable | Wirkung |
+| --- | --- |
+| `NEXT_PUBLIC_INDEXIERBAR=true` | gibt die Seite für Suchmaschinen frei (nur in Produktion setzen) |
+| `NEXT_PUBLIC_SITE_URL` | endgültige Adresse für Canonical, Sitemap und Vorschaubilder |
+| `NEXT_PUBLIC_GOOGLE_PRUEFCODE` | Bestätigungscode der Google Search Console |
+| `NEXT_PUBLIC_BING_PRUEFCODE` | Bestätigungscode der Bing Webmaster Tools |
+| `NEXT_PUBLIC_MESSUNG=true` | zählt Besuche ohne Cookies und ergänzt den Datenschutztext. Vorher Web Analytics im Vercel-Projekt einschalten |
+
+Nach dem Start: `npm run indexnow` meldet alle Seiten an Bing.
+
+- Bestand pflegen: `src/lib/bestand.ts`
+- Umbau-Beispiele pflegen: `src/lib/beispiele.ts`
+- E-Auto-Seiten kommen erst in den Index, wenn sie in `src/lib/autos.ts` einen eigenen Text (`seite`) haben.

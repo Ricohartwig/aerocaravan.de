@@ -135,3 +135,8 @@ export function garagenLuft(g: Garage, w: { hoehe: number; breite: number; laeng
   const urteil = oben <= 0 || seite <= 0 || hinten <= 0 ? "nein" : oben < 5 || seite < 10 || hinten < 10 ? "knapp" : "passt";
   return { oben, seite, hinten, urteil };
 }
+
+/* ---------- Zuladung je E-Auto ---------- */
+
+/** Was im Wohnwagen an Gepäck erlaubt ist: begrenzt durch Anhängelast und Auflastung. Negativ heißt schon leer zu schwer. */
+export const ladung = (al: number, w: { fahrbereit: number; zggMax: number }) => Math.min(al, w.zggMax) - w.fahrbereit;

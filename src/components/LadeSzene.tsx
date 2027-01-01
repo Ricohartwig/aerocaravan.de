@@ -1,5 +1,6 @@
 "use client";
 
+import { datei } from "@/lib/bildnamen";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LadeModell } from "@/lib/laden";
@@ -7,8 +8,8 @@ import type { LadeModell } from "@/lib/laden";
 /* 100 Einheiten = 1 m, Boden bei 0. Heck links, Deichsel rechts. */
 const RAMPE = 225, BODEN = 50, START = -345, DAUER = 4200;
 const LAST = {
-  motorrad: { name: "Motorrad", bild: "/szenen/motorrad-873.avif", h: 140, hinten: 37, vorn: 183, min: 90, max: 250, start: 200 },
-  raeder: { name: "Zwei E-Bikes", bild: "/szenen/ebikes-873.avif", h: 130, hinten: 39, vorn: 179, min: 30, max: 80, start: 50 },
+  motorrad: { name: "Motorrad", bild: `/szenen/${datei("motorrad")}-873.avif`, h: 140, hinten: 37, vorn: 183, min: 90, max: 250, start: 200 },
+  raeder: { name: "Zwei E-Bikes", bild: `/szenen/${datei("ebikes")}-873.avif`, h: 130, hinten: 39, vorn: 179, min: 30, max: 80, start: 50 },
 } as const;
 type Art = keyof typeof LAST;
 const kg = (x: number) => `${x.toLocaleString("de-DE")} kg`;
@@ -91,8 +92,8 @@ export function LadeSzene({ modelle, start }: { modelle: LadeModell[]; start?: s
             {art === "motorrad" ? <><path d="M156 -80L206 -2" /><path d="M58 -82L6 -2" /></> : <><path d="M128 -78L196 -2" /><path d="M70 -74L10 -2" /></>}
           </g>
         </g>
-        <image href={`/szenen/glas-${m.kurz}-${m.glas}.avif`} x="-15" y="-218" width={breite} height="220" />
-        <image className="lade-wand" data-zu={zu ? "ja" : undefined} href={`/szenen/seite-${m.kurz}-${Math.round((m.laenge + 0.3) * 240)}.avif`} x="-15" y="-218" width={breite} height="220" />
+        <image href={`/szenen/${datei(`glas-${m.kurz}`)}-${m.glas}.avif`} x="-15" y="-218" width={breite} height="220" />
+        <image className="lade-wand" data-zu={zu ? "ja" : undefined} href={`/szenen/${datei(`seite-${m.kurz}`)}-${Math.round((m.laenge + 0.3) * 240)}.avif`} x="-15" y="-218" width={breite} height="220" />
       </svg>
       <div className="garage-fuss">
         <div className="garage-ein">

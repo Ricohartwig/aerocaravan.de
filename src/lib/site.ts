@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { teilbild, VORSCHAU } from "./vorschau";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aerocaravan.de").replace(/\/$/, "");
+/** Bestätigungscodes und Messung: erst aktiv, wenn die Werte bei Vercel eingetragen sind */
+export const PRUEFCODE = { google: process.env.NEXT_PUBLIC_GOOGLE_PRUEFCODE, bing: process.env.NEXT_PUBLIC_BING_PRUEFCODE };
+export const MESSUNG = process.env.NEXT_PUBLIC_MESSUNG === "true";
 export const INDEXIERBAR = process.env.NEXT_PUBLIC_INDEXIERBAR === "true";
 export const SITE_NAME = "AeroCaravan";
 export const STAND = "2027-01-01";
@@ -27,27 +31,30 @@ export const NAV = [
   { href: "/ratgeber", label: "Ratgeber" },
 ] as const;
 
-export function meta(o: { title: string; description: string; path: string; bild?: string; artikel?: boolean }): Metadata {
+export function meta(o: { title: string; description: string; path: string; bild?: string; artikel?: boolean; stand?: string }): Metadata {
+  const b = VORSCHAU[o.bild ?? "held"] ? { ...teilbild(o.bild ?? "held"), width: 1200, height: 630 } : { url: o.bild ?? "", alt: o.title };
+  const bild = { ...b, url: `${SITE_URL}${b.url}` };
   const url = `${SITE_URL}${o.path}`;
   return {
     title: o.title,
     description: o.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "application/rss+xml": [{ url: `${SITE_URL}/ratgeber/feed.xml`, title: "AeroCaravan Ratgeber" }] } },
     openGraph: {
       title: o.title,
       description: o.description,
       url,
       siteName: SITE_NAME,
       locale: "de_DE",
-      type: o.artikel ? "article" : "website",
-      images: [o.bild ? { url: `${SITE_URL}${o.bild}` } : { url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: "E-SUV mit flachem Mini Freestyle" }],
+      ...(o.artikel ? { type: "article" as const, publishedTime: o.stand ?? STAND, modifiedTime: o.stand ?? STAND, authors: [`${SITE_URL}/ueber-uns`] } : { type: "website" as const }),
+      images: [bild],
     },
-    twitter: { card: "summary_large_image", title: o.title, description: o.description },
+    twitter: { card: "summary_large_image", title: o.title, description: o.description, images: [bild] },
   };
 }
 
 export const euro = (n: number) =>
   new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+export const datum = (iso: string) => new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 export const zahl = (n: number, stellen = 0) =>
   new Intl.NumberFormat("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen }).format(n);
 export const kg = (n: number) => `${zahl(n)}\u00a0kg`;
